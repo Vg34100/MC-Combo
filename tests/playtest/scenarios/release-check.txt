@@ -1,0 +1,38 @@
+# Combo release check, all real input: left-click combos on a mob, the dodge key while strafing.
+world flat
+wait 60
+keyconflicts key.combo.dodge
+run gamemode survival
+run difficulty peaceful
+run difficulty easy
+run clear @s
+run tp @s 0.5 -60 0.5 0 0
+wait 20
+run summon minecraft:husk 0.5 -60 2.5 {NoAI:1b,PersistenceRequired:1b,attributes:[{id:"minecraft:max_health",base:200d}],Health:200f}
+run summon minecraft:husk 0.5 -60 2.5 {NoAI:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:200d}],Health:200f}
+run item replace entity @s weapon.mainhand with minecraft:iron_sword
+wait 10
+aim 0.5 -59 2.5
+wait 3
+click left
+wait 12
+click left
+wait 12
+click left
+wait 12
+click left
+wait 20
+expectstat combo:hits_landed 3
+expectstat combo:damage_dealt 1
+run kill @e[type=minecraft:husk]
+wait 10
+look 0 0
+pos mark
+hold key.left
+wait 4
+press key.combo.dodge
+wait 6
+release key.left
+wait 10
+expectmoved 1.5
+quit
