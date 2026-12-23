@@ -64,7 +64,7 @@ public final class Combo {
         initClientTicks();
     }
 
-    /** Forge 47 registers its key in the native key-mapping event, before client setup. */
+    /** Forge and NeoForge register the key in their native key-mapping event, before client setup. */
     public static void initClientTicks() {
         ClientTickEvent.CLIENT_POST.register(minecraft -> {
             ComboClientState.tick();
