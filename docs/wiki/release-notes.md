@@ -1,5 +1,9 @@
 # Combo release notes
 
+## 0.1.4
+
+- fixed getting disconnected sometimes on 1.20.1
+
 ## 0.1.3
 
 - dodge key shows up in controls on neoforge now so you can actually rebind it
