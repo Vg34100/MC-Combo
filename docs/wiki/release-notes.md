@@ -1,5 +1,9 @@
 # Combo release notes
 
+## 0.1.3
+
+- dodge key shows up in controls on neoforge now so you can actually rebind it
+
 ## 0.1.2
 
 - also figured out stonecutter to allow for 1.20.1 forge/fabric and 26.3 neoforge/fabric&#x20;
