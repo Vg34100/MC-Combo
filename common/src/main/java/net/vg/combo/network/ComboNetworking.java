@@ -62,7 +62,7 @@ public final class ComboNetworking {
         try {
             payload.write(buffer);
             NetworkManager.sendToPlayer(player, payload.id(), buffer);
-        } finally { buffer.release(); }
+        } catch (RuntimeException failed) { buffer.release(); throw failed; } // once sent, the packet owns the buffer
         *///? }
     }
 
@@ -84,7 +84,7 @@ public final class ComboNetworking {
         try {
             payload.write(buffer);
             NetworkManager.sendToServer(payload.id(), buffer);
-        } finally { buffer.release(); }
+        } catch (RuntimeException failed) { buffer.release(); throw failed; } // once sent, the packet owns the buffer
         *///? }
     }
 }
