@@ -106,6 +106,11 @@ def publication_plan(root=ROOT):
                             version_name=config["version_name"].format(**values),
                             version_number=config["version_number"].format(**values), version_type=kind,
                             dependencies=dependencies(metadata, loader, target, config)))
+    only = [n.strip() for n in config.get("publish_targets", "").split(",") if n.strip()]
+    if only:  # patch releases upload only the targets that changed
+        if not set(only) <= {e["target"] for e in entries}:
+            raise ValueError("publish_targets names unknown targets: " + ", ".join(sorted(set(only) - {e["target"] for e in entries})))
+        entries = [e for e in entries if e["target"] in only]
     if not entries or len({v["version_number"] for v in entries}) != len(entries):
         raise ValueError("Publishing matrix empty or internal version numbers are not unique")
     return dict(project_id=config["modrinth_project_id"], project_slug=config["modrinth_project_slug"],
@@ -341,6 +346,9 @@ def real_play(project, wrapper):
     if not gate.is_file():
         raise RuntimeError(f"Real-play gate missing: {gate} (suite-tools must sit next to the mod)")
     # The release-smoke targets, plus every loader on the newest Minecraft (where input changes land first).
+    only = [n.strip() for n in properties(project.root / "gradle/publishing.properties").get("publish_targets", "").split(",") if n.strip()]
+    if only:  # a patch release plays exactly the versions it ships
+        return _sp.call([_sys.executable, str(gate), str(project.root)] + only)
     names = {t.name for t in project.targets}
     targets = [t.name for t in project.targets if t.props.get("release_smoke") == "true"]
     targets = targets or [n for n in ("26.2-fabric", "1.21.1-fabric", "1.20.1-forge") if n in names]
