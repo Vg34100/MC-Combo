@@ -141,24 +141,28 @@ public final class ComboCombat {
         };
         double knockback = ComboConfig.finisherExtraKnockback * categoryMultiplier;
 
-        double dx = player.getX() - target.getX();
-        double dz = player.getZ() - target.getZ();
-        double lengthSq = dx * dx + dz * dz;
-        if (lengthSq > 1.0E-4) {
-            double length = Math.sqrt(lengthSq);
-            double nx = dx / length;
-            double nz = dz / length;
-            if (target instanceof LivingEntity livingTarget) {
-                // Direction convention matches vanilla LivingEntity#actuallyHurt: push away from the attacker.
-                //? if >=26.2 {
-                /*livingTarget.knockback(knockback, nx, nz, player.damageSources().playerAttack(player), 0.0F, true);
-                *///? } else {
-                livingTarget.knockback(knockback, nx, nz);
-                //? }
-            } else {
-                target.push(-nx * knockback, 0.1D, -nz * knockback);
+        // Hit-stop: the target hangs for a moment, then the knockback lands.
+        ComboFeel.hitStop(target, () -> {
+            double dx = player.getX() - target.getX();
+            double dz = player.getZ() - target.getZ();
+            double lengthSq = dx * dx + dz * dz;
+            if (lengthSq > 1.0E-4) {
+                double length = Math.sqrt(lengthSq);
+                double nx = dx / length;
+                double nz = dz / length;
+                if (target instanceof LivingEntity livingTarget) {
+                    // Direction convention matches vanilla LivingEntity#actuallyHurt: push away from the attacker.
+                    //? if >=26.2 {
+                    /*livingTarget.knockback(knockback, nx, nz, player.damageSources().playerAttack(player), 0.0F, true);
+                    *///? } else {
+                    livingTarget.knockback(knockback, nx, nz);
+                    //? }
+                } else {
+                    target.push(-nx * knockback, 0.1D, -nz * knockback);
+                }
             }
-        }
+        });
+        ComboFeel.finisherImpact(level, target);
 
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
                 category.finisherSound(), SoundSource.PLAYERS, 1.0F, 1.0F);

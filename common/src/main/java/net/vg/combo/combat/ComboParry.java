@@ -51,6 +51,7 @@ public final class ComboParry {
 
         level.playSound(null, defender.getX(), defender.getY(), defender.getZ(),
                 SoundEvents.TRIDENT_HIT, SoundSource.PLAYERS, 3.0F, 1.2F);
+        ComboFeel.parry(level, defender, attacker);
 
         double dx = defender.getX() - attacker.getX();
         double dz = defender.getZ() - attacker.getZ();

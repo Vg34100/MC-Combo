@@ -58,6 +58,7 @@ public final class ComboClientNetworking {
 
     private static void accept(ComboSyncPayload payload) {
         ComboClientState.update(payload.stage(), payload.remainingTicks(), payload.finisher());
+        if (payload.finisher()) ComboCameraShake.kick(1.0F);
     }
 
     private static void accept(ComboDamagePopupPayload payload) {
@@ -66,6 +67,10 @@ public final class ComboClientNetworking {
 
     private static void accept(ComboStaggerPayload payload) {
         if (ComboConfig.staggerVisualEnabled) ComboStaggerEffects.register(payload.entityId(), payload.durationTicks());
+        // A stagger right next to you (your parry, or your finisher) kicks the camera a little.
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        var staggered = mc.level == null ? null : mc.level.getEntity(payload.entityId());
+        if (staggered != null && mc.player != null && staggered != mc.player && staggered.distanceToSqr(mc.player) < 25.0D) ComboCameraShake.kick(0.6F);
     }
 
     private static void accept(ComboBackstabPayload payload) {

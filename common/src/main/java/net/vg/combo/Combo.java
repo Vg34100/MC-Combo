@@ -25,6 +25,7 @@ public final class Combo {
         ComboStats.register();
 
         net.vg.combo.network.ComboNetworking.register();
+        net.vg.combo.combat.ComboFeel.init();
         if (dev.architectury.platform.Platform.getEnvironment() == dev.architectury.utils.Env.CLIENT) {
             net.vg.combo.client.ComboClientNetworking.register();
         }
@@ -69,6 +70,7 @@ public final class Combo {
         ClientTickEvent.CLIENT_POST.register(minecraft -> {
             ComboClientState.tick();
             ComboDodgeClient.tick();
+            net.vg.combo.client.ComboCameraShake.tick();
         });
     }
 }
