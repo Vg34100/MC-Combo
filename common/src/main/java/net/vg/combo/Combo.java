@@ -26,6 +26,7 @@ public final class Combo {
 
         net.vg.combo.network.ComboNetworking.register();
         net.vg.combo.combat.ComboFeel.init();
+        net.vg.combo.combat.ComboBleed.init();
         if (dev.architectury.platform.Platform.getEnvironment() == dev.architectury.utils.Env.CLIENT) {
             net.vg.combo.client.ComboClientNetworking.register();
         }

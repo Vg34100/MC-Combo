@@ -7,7 +7,8 @@
     "PlayerAttackMixin",
     "LivingEntityBlockMixin",
     "BlocksAttacksMixin",
-    "StealthVisibilityMixin"
+    "StealthVisibilityMixin",
+    "PlayerDodgeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

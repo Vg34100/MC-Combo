@@ -47,7 +47,11 @@ public abstract class PlayerAttackMixin {
     private float combo$capturedAttackStrength;
 
     @Redirect(
-            method = "attack",
+            //? if >=26.1 {
+            method = {"attack", "stabAttack"},
+            //? } else {
+            /*method = "attack",
+            *///? }
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/world/entity/player/Player;getAttackStrengthScale(F)F"
@@ -60,7 +64,11 @@ public abstract class PlayerAttackMixin {
     }
 
     @Redirect(
-            method = "attack",
+            //? if >=26.1 {
+            method = {"attack", "stabAttack"},
+            //? } else {
+            /*method = "attack",
+            *///? }
             at = @At(
                     value = "INVOKE",
                     //? if >=26.1 {
@@ -127,11 +135,15 @@ public abstract class PlayerAttackMixin {
             serverPlayer.awardStat(ComboStats.HITS_LANDED.get(), 1);
             ComboNetworking.sendToPlayer(serverPlayer, new ComboSyncPayload(result.stage(), result.remainingTicks(), result.finisher()));
             if (!result.finisher()) {
-                net.vg.combo.combat.ComboFeel.comboStep(serverLevel, serverPlayer, target, result.stage());
+                net.vg.combo.combat.ComboFeel.comboStep(serverLevel, serverPlayer, target, result.stage(),
+                        net.vg.combo.combat.WeaponCategory.resolve(serverPlayer.getMainHandItem()));
             }
             if (result.finisher()) {
                 serverPlayer.awardStat(ComboStats.FINISHERS_LANDED.get(), 1);
                 ComboCombat.applyFinisherFeedback(serverPlayer, target, serverLevel);
+                if (pending.fromParry()) {
+                    net.vg.combo.combat.ComboAdvancements.award(serverPlayer, net.vg.combo.combat.ComboAdvancements.RIPOSTE);
+                }
             }
         }
 

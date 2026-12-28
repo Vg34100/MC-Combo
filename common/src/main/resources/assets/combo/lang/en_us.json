@@ -26,7 +26,9 @@
   "combo.sword_bleed_duration_ticks": "Sword Bleed Duration (Ticks)",
   "tooltip.combo.sword_bleed_duration_ticks": "How long a sword finisher's bleed effect lasts.",
   "combo.sword_bleed_amplifier": "Sword Bleed Level",
-  "tooltip.combo.sword_bleed_amplifier": "Bleed effect amplifier applied by a sword finisher.",
+  "tooltip.combo.sword_bleed_amplifier": "Bleed strength applied by a sword finisher. Each pulse deals 1 + this.",
+  "combo.real_bleed_enabled": "Real Bleed",
+  "tooltip.combo.real_bleed_enabled": "Sword finisher bleed deals damage pulses with blood particles instead of the Wither effect.",
   "combo.mace_aoe_radius": "Mace AoE Radius",
   "tooltip.combo.mace_aoe_radius": "Radius around the target that a mace finisher's splash damage reaches.",
   "combo.mace_aoe_damage": "Mace AoE Damage",
@@ -81,5 +83,15 @@
   "tooltip.combo.dodge_invulnerability_ticks": "How long a dodge grants full damage immunity for.",
   "combo.dodge_cooldown_ticks": "Dodge Cooldown (Ticks)",
   "tooltip.combo.dodge_cooldown_ticks": "Minimum ticks between dodges, independent of stamina.",
-  "key.combo.dodge": "Dodge"
+  "key.combo.dodge": "Dodge",
+  "advancements.combo.riposte.title": "Riposte",
+  "advancements.combo.riposte.description": "Parry a hit, then land a finisher",
+  "advancements.combo.clang.title": "Clang!",
+  "advancements.combo.clang.description": "Parry a Vindicator's axe",
+  "advancements.combo.not_today.title": "Not Today",
+  "advancements.combo.not_today.description": "Dodge through a Warden's sonic boom",
+  "advancements.combo.behind_you.title": "Behind You",
+  "advancements.combo.behind_you.description": "Backstab an Enderman",
+  "advancements.combo.return_to_sender.title": "Return to Sender",
+  "advancements.combo.return_to_sender.description": "Parry a projectile back at its shooter"
 }

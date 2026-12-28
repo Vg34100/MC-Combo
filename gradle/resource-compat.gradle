@@ -1,1 +1,12 @@
 // Target-specific serialized formats are adapted here.
+
+// 1.20.1 reads advancements from data/<ns>/advancements/ and names the icon item "item";
+// 1.21+ uses data/<ns>/advancement/ and "id".
+if (project.name.startsWith('1.20')) {
+    processResources {
+        filesMatching('data/combo/advancement/*.json') {
+            path = path.replace('/advancement/', '/advancements/')
+            filter { line -> line.replace('"id":', '"item":') }
+        }
+    }
+}

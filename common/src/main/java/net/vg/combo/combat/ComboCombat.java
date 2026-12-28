@@ -35,36 +35,43 @@ public final class ComboCombat {
 
     private static final Map<UUID, ComboState> STATES = new HashMap<>();
 
+    private static final int HURT_IMMUNITY_TICKS = 10;
+
     private ComboCombat() {
     }
 
     public static PendingAttack prepareAttack(ServerPlayer player, Entity target, long gameTime,
                                                float attackStrength, float weaponDelayTicks) {
         ComboState state = STATES.computeIfAbsent(player.getUUID(), id -> new ComboState());
-        int allowedGapTicks = Math.round(weaponDelayTicks) + ComboConfig.timeoutSlackTicks;
+        // Fast weapons (fists) recharge before vanilla hurt immunity ends, so never allow less than that.
+        int allowedGapTicks = Math.max(Math.round(weaponDelayTicks), HURT_IMMUNITY_TICKS) + ComboConfig.timeoutSlackTicks;
 
         int activeStage = state.stage;
         if (activeStage > 0 && gameTime - state.lastConfirmedTick > allowedGapTicks) {
             activeStage = 0;
         }
 
-        if (attackStrength < ComboConfig.minAttackStrength) {
-            return new PendingAttack(false, false, 1.0F, activeStage, gameTime, allowedGapTicks, false);
+        // One swing that hits several targets (a spear jab) only counts once.
+        if (attackStrength < ComboConfig.minAttackStrength || (state.lastConfirmedTick == gameTime && gameTime > 0)) {
+            return new PendingAttack(false, false, 1.0F, activeStage, gameTime, allowedGapTicks, false, false);
         }
 
         boolean backstab = isBackstab(player, target);
         float backstabFactor = backstab ? (float) ComboConfig.backstabDamageMultiplier : 1.0F;
 
+        float finisherFactor = (float) ComboConfig.finisherDamageMultiplier
+                * ComboFinishers.damageBonus(player, target, WeaponCategory.resolve(player.getMainHandItem()));
+
         boolean parryArmed = state.parryFinisherExpiresTick > 0 && gameTime <= state.parryFinisherExpiresTick;
         if (parryArmed) {
-            return new PendingAttack(true, true, (float) ComboConfig.finisherDamageMultiplier * backstabFactor,
-                    COMBO_LENGTH, gameTime, allowedGapTicks, backstab);
+            return new PendingAttack(true, true, finisherFactor * backstabFactor,
+                    COMBO_LENGTH, gameTime, allowedGapTicks, backstab, true);
         }
 
         int prospectiveStage = activeStage + 1;
         boolean finisher = prospectiveStage >= COMBO_LENGTH;
-        float multiplier = (finisher ? (float) ComboConfig.finisherDamageMultiplier : 1.0F) * backstabFactor;
-        return new PendingAttack(true, finisher, multiplier, prospectiveStage, gameTime, allowedGapTicks, backstab);
+        float multiplier = (finisher ? finisherFactor : 1.0F) * backstabFactor;
+        return new PendingAttack(true, finisher, multiplier, prospectiveStage, gameTime, allowedGapTicks, backstab, false);
     }
 
     private static boolean isBackstab(ServerPlayer player, Entity target) {
@@ -139,7 +146,9 @@ public final class ComboCombat {
             case MACE -> ComboConfig.maceKnockbackMultiplier;
             default -> 1.0D;
         };
-        double knockback = ComboConfig.finisherExtraKnockback * categoryMultiplier;
+        double knockback = ComboConfig.finisherExtraKnockback * categoryMultiplier
+                * ComboFinishers.knockbackFactor(player, category);
+        double lift = ComboFinishers.lift(category);
 
         // Hit-stop: the target hangs for a moment, then the knockback lands.
         ComboFeel.hitStop(target, () -> {
@@ -161,20 +170,30 @@ public final class ComboCombat {
                     target.push(-nx * knockback, 0.1D, -nz * knockback);
                 }
             }
+            if (lift > 0.0D) {
+                target.push(0.0D, lift, 0.0D);
+            }
         });
-        ComboFeel.finisherImpact(level, target);
+        ComboFeel.finisherImpact(level, target, category);
+        ComboFinishers.apply(player, target, level, category);
 
-        level.playSound(null, target.getX(), target.getY(), target.getZ(),
-                category.finisherSound(), SoundSource.PLAYERS, 1.0F, 1.0F);
         level.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + target.getBbHeight() * 0.5D, target.getZ(),
                 14, 0.3D, 0.35D, 0.3D, 0.05D);
 
         if (target instanceof LivingEntity livingTarget) {
             applyStagger(livingTarget, level);
 
-            if (category == WeaponCategory.SWORD && ComboConfig.swordBleedDurationTicks > 0) {
-                livingTarget.addEffect(new MobEffectInstance(
-                        MobEffects.WITHER, ComboConfig.swordBleedDurationTicks, ComboConfig.swordBleedAmplifier));
+            if (category == WeaponCategory.SWORD && ComboConfig.swordBleedDurationTicks > 0 && livingTarget.isAlive()) {
+                if (ComboConfig.realBleedEnabled) {
+                    ComboBleed.apply(livingTarget, level, ComboConfig.swordBleedDurationTicks, ComboConfig.swordBleedAmplifier);
+                } else {
+                    livingTarget.addEffect(new MobEffectInstance(
+                            MobEffects.WITHER, ComboConfig.swordBleedDurationTicks, ComboConfig.swordBleedAmplifier));
+                }
+            }
+
+            if (livingTarget.isDeadOrDying()) {
+                ComboFeel.finisherKill(level, target);
             }
         }
 
@@ -186,6 +205,14 @@ public final class ComboCombat {
     public static void applyBackstabFeedback(ServerPlayer player, Entity target, ServerLevel level) {
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
                 SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 1.0F, 1.6F);
+        ComboFeel.backstabSting(level, player, target);
+        //? if >=26.2 {
+        /*if (target.getType() == net.minecraft.world.entity.EntityTypes.ENDERMAN) {
+        *///? } else {
+        if (target.getType() == net.minecraft.world.entity.EntityType.ENDERMAN) {
+        //? }
+            ComboAdvancements.award(player, ComboAdvancements.BEHIND_YOU);
+        }
 
         // Display preference is read client-side (see Combo.java's receiver) rather than gated
         // here, since the server's own config copy isn't necessarily the attacking player's.
@@ -201,6 +228,7 @@ public final class ComboCombat {
 
         target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, duration, ComboConfig.staggerSlownessAmplifier));
         target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, duration, ComboConfig.staggerWeaknessAmplifier));
+        ComboFeel.staggerThud(level, target);
 
         ComboNetworking.sendToPlayers(
                 level.getPlayers(p -> p.distanceToSqr(target) <= STAGGER_VISUAL_RADIUS * STAGGER_VISUAL_RADIUS),
@@ -234,7 +262,8 @@ public final class ComboCombat {
     }
 
     public record PendingAttack(boolean countsTowardCombo, boolean finisher, float damageMultiplier,
-                                 int prospectiveStage, long gameTime, int allowedGapTicks, boolean backstab) {
+                                 int prospectiveStage, long gameTime, int allowedGapTicks, boolean backstab,
+                                 boolean fromParry) {
     }
 
     public record ConfirmResult(boolean advanced, boolean finisher, int stage, int remainingTicks) {
