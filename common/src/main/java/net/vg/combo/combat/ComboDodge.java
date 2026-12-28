@@ -21,6 +21,7 @@ import java.util.UUID;
 public final class ComboDodge {
     private static final Map<UUID, Long> LAST_DODGE_TICK = new HashMap<>();
     private static final Map<UUID, Long> INVULNERABLE_UNTIL_TICK = new HashMap<>();
+    private static final java.util.Set<UUID> SLIPPED = new java.util.HashSet<>();
 
     private ComboDodge() {
     }
@@ -79,12 +80,30 @@ public final class ComboDodge {
 
         setInvulnerable(player, true);
         INVULNERABLE_UNTIL_TICK.put(player.getUUID(), gameTime + ComboConfig.dodgeInvulnerabilityTicks);
+        SLIPPED.remove(player.getUUID());
 
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0F, 1.5F);
         ComboFeel.dodge(level, player);
 
         return true;
+    }
+
+    public static boolean isDodging(Player player) {
+        return INVULNERABLE_UNTIL_TICK.containsKey(player.getUUID());
+    }
+
+    /**
+     * Called when the dodge's immunity just ate a hit: the "perfect dodge" cue (once per dodge),
+     * and Not Today for slipping a Warden's sonic boom.
+     */
+    public static void onHitSlipped(ServerPlayer player, net.minecraft.world.damagesource.DamageSource source) {
+        if (source.is(net.minecraft.world.damagesource.DamageTypes.SONIC_BOOM)) {
+            ComboAdvancements.award(player, ComboAdvancements.NOT_TODAY);
+        }
+        if (SLIPPED.add(player.getUUID()) && player.level() instanceof ServerLevel level) {
+            ComboFeel.perfectDodge(level, player);
+        }
     }
 
     /** Clears the invulnerability window once it expires. Called every server tick per player. */
@@ -99,6 +118,7 @@ public final class ComboDodge {
     public static void clear(Player player) {
         UUID id = player.getUUID();
         LAST_DODGE_TICK.remove(id);
+        SLIPPED.remove(id);
         if (INVULNERABLE_UNTIL_TICK.remove(id) != null && player instanceof ServerPlayer serverPlayer) {
             setInvulnerable(serverPlayer, false);
         }

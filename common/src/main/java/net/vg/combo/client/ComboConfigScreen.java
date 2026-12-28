@@ -95,6 +95,9 @@ public final class ComboConfigScreen extends OptionsSubScreen {
                 "combo.sword_bleed_amplifier", 0, 5,
                 ComboConfig.swordBleedAmplifier, value -> ComboConfig.swordBleedAmplifier = value);
 
+        OptionInstance<Boolean> realBleedEnabled = booleanOption(
+                "combo.real_bleed_enabled", ComboConfig.realBleedEnabled, value -> ComboConfig.realBleedEnabled = value);
+
         OptionInstance<Double> maceAoeRadius = doubleOption(
                 "combo.mace_aoe_radius", 0.0D, 8.0D, 32,
                 ComboConfig.maceAoeRadius, value -> ComboConfig.maceAoeRadius = value,
@@ -236,6 +239,7 @@ public final class ComboConfigScreen extends OptionsSubScreen {
                 staggerVisualEnabled,
                 swordBleedDurationTicks,
                 swordBleedAmplifier,
+                realBleedEnabled,
                 maceAoeRadius,
                 maceAoeDamage,
                 parryWindowTicks,

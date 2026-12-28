@@ -1,0 +1,377 @@
+# Combo feel batch 2 (sound/visual prototype)
+world normal 4242
+wait 100
+run gamerule send_command_feedback false
+run gamerule advance_time false
+run gamerule advance_weather false
+run gamerule spawn_mobs false
+run gamerule show_advancement_messages false
+run weather clear
+run advancement grant @s everything
+run advancement revoke @s only combo:riposte
+run advancement revoke @s only combo:clang
+run advancement revoke @s only combo:not_today
+run advancement revoke @s only combo:behind_you
+run advancement revoke @s only combo:return_to_sender
+run recipe give @s *
+wait 40
+toasts clear
+chat clear
+run gamemode spectator
+hud off
+run difficulty easy
+run time set 4000
+server net.vg.playtest.Scene#find minecraft:savanna land
+wait 100
+server net.vg.playtest.Scene#pick
+wait 60
+run fill $X-12 $Y+1 $Z-10 $X+12 $Y+24 $Z+16 minecraft:air
+run fill $X-12 $Y $Z-10 $X+12 $Y $Z+16 minecraft:coarse_dirt
+run clear @s
+run gamemode survival
+run effect give @s minecraft:resistance 9999 4 true
+run effect give @s minecraft:saturation 9999 0 true
+cam off
+camera first
+hud on
+server net.vg.combo.playtest.ComboFeelHooks#adv
+run kill @e[type=!minecraft:player]
+run fill $X-12 $Y+1 $Z-10 $X+12 $Y+6 $Z+16 minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:iron_sword
+run summon minecraft:husk $x+0.5 $y+1 $z+2.7 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],attributes:[{id:"minecraft:max_health",base:60d},{id:"minecraft:knockback_resistance",base:0d},{id:"minecraft:follow_range",base:0d}],Health:60f}
+run tp @s $x+0.5 $y+1 $z+0.4 -0.0 20.0
+wait 20
+chat clear
+film start fe2_bleed 30
+wait 8
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+run execute as @e[type=!minecraft:player,distance=..8] run data merge entity @s {NoAI:0b}
+wait 70
+film stop
+server net.vg.combo.playtest.ComboFeelHooks#hp husk
+wait 10
+run kill @e[type=!minecraft:player]
+run fill $X-12 $Y+1 $Z-10 $X+12 $Y+6 $Z+16 minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:iron_sword
+run enchant @s minecraft:knockback 2
+run enchant @s minecraft:fire_aspect 2
+run enchant @s minecraft:sweeping_edge 3
+run summon minecraft:husk $x+0.5 $y+1 $z+2.7 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],attributes:[{id:"minecraft:max_health",base:60d},{id:"minecraft:knockback_resistance",base:0d},{id:"minecraft:follow_range",base:0d}],Health:60f}
+run summon minecraft:husk $x-0.9 $y+1 $z+3.3 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],attributes:[{id:"minecraft:max_health",base:60d},{id:"minecraft:knockback_resistance",base:0d},{id:"minecraft:follow_range",base:0d}],Health:60f}
+run summon minecraft:husk $x+1.9 $y+1 $z+3.3 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],attributes:[{id:"minecraft:max_health",base:60d},{id:"minecraft:knockback_resistance",base:0d},{id:"minecraft:follow_range",base:0d}],Health:60f}
+run tp @s $x+0.5 $y+1 $z+0.4 -0.0 20.0
+wait 20
+chat clear
+film start fe2_enchants 30
+wait 8
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+run execute as @e[type=!minecraft:player,distance=..8] run data merge entity @s {NoAI:0b}
+wait 50
+film stop
+server net.vg.combo.playtest.ComboFeelHooks#hp husk
+wait 10
+run kill @e[type=!minecraft:player]
+run fill $X-12 $Y+1 $Z-10 $X+12 $Y+6 $Z+16 minecraft:air
+run fill $X-2 $Y+1 $Z-2 $X+2 $Y+1 $Z+4 minecraft:water
+run item replace entity @s weapon.mainhand with minecraft:trident
+run summon minecraft:husk $x+0.5 $y+1 $z+2.7 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],attributes:[{id:"minecraft:max_health",base:60d},{id:"minecraft:knockback_resistance",base:0d},{id:"minecraft:follow_range",base:0d}],Health:60f}
+run tp @s $x+0.5 $y+1 $z+0.4 -0.0 20.0
+wait 20
+chat clear
+film start fe2_trident_water 30
+wait 8
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+run execute as @e[type=!minecraft:player,distance=..8] run data merge entity @s {NoAI:0b}
+wait 45
+film stop
+wait 10
+run kill @e[type=!minecraft:player]
+run fill $X-12 $Y+1 $Z-10 $X+12 $Y+6 $Z+16 minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:trident
+run summon minecraft:husk $x+0.5 $y+1 $z+2.6 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],attributes:[{id:"minecraft:max_health",base:60d},{id:"minecraft:knockback_resistance",base:0d},{id:"minecraft:follow_range",base:0d}],Health:60f}
+run tp @s $x+0.5 $y+1 $z+0.4 -0.0 20.0
+wait 20
+chat clear
+film start fe2_trident_dry 30
+wait 8
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+run execute as @e[type=!minecraft:player,distance=..8] run data merge entity @s {NoAI:0b}
+wait 40
+film stop
+wait 10
+run kill @e[type=!minecraft:player]
+run fill $X-12 $Y+1 $Z-10 $X+12 $Y+6 $Z+16 minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:iron_spear
+run summon minecraft:husk $x+0.5 $y+1 $z+2.9 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],attributes:[{id:"minecraft:max_health",base:60d},{id:"minecraft:knockback_resistance",base:0d},{id:"minecraft:follow_range",base:0d}],Health:60f}
+run summon minecraft:husk $x+0.5 $y+1 $z+4.3 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],attributes:[{id:"minecraft:max_health",base:60d},{id:"minecraft:knockback_resistance",base:0d},{id:"minecraft:follow_range",base:0d}],Health:60f}
+run tp @s $x+0.5 $y+1 $z+0.4 -0.0 20.0
+wait 20
+chat clear
+film start fe2_spear 30
+wait 8
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+run execute as @e[type=!minecraft:player,distance=..8] run data merge entity @s {NoAI:0b}
+wait 45
+film stop
+wait 10
+run kill @e[type=!minecraft:player]
+run fill $X-12 $Y+1 $Z-10 $X+12 $Y+6 $Z+16 minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:iron_pickaxe
+run summon minecraft:zombie $x+0.5 $y+1 $z+2.7 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],attributes:[{id:"minecraft:max_health",base:60d},{id:"minecraft:knockback_resistance",base:0d},{id:"minecraft:follow_range",base:0d}],Health:60f,equipment:{chest:{id:"minecraft:iron_chestplate",count:1},head:{id:"minecraft:iron_helmet",count:1}}}
+run tp @s $x+0.5 $y+1 $z+0.4 -0.0 20.0
+wait 20
+chat clear
+film start fe2_pickaxe 30
+wait 8
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+run execute as @e[type=!minecraft:player,distance=..8] run data merge entity @s {NoAI:0b}
+wait 40
+film stop
+wait 10
+run kill @e[type=!minecraft:player]
+run fill $X-12 $Y+1 $Z-10 $X+12 $Y+6 $Z+16 minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:iron_shovel
+run summon minecraft:husk $x+0.5 $y+1 $z+2.7 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],attributes:[{id:"minecraft:max_health",base:60d},{id:"minecraft:knockback_resistance",base:0d},{id:"minecraft:follow_range",base:0d}],Health:60f}
+run tp @s $x+0.5 $y+1 $z+0.4 -0.0 5.0
+wait 20
+chat clear
+film start fe2_shovel 30
+wait 8
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+run execute as @e[type=!minecraft:player,distance=..8] run data merge entity @s {NoAI:0b}
+wait 40
+film stop
+wait 10
+run kill @e[type=!minecraft:player]
+run fill $X-12 $Y+1 $Z-10 $X+12 $Y+6 $Z+16 minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:iron_hoe
+run summon minecraft:husk $x+0.5 $y+1 $z+2.7 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],attributes:[{id:"minecraft:max_health",base:60d},{id:"minecraft:knockback_resistance",base:0d},{id:"minecraft:follow_range",base:0d}],Health:60f}
+run summon minecraft:husk $x-1.0 $y+1 $z+2.0 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],attributes:[{id:"minecraft:max_health",base:60d},{id:"minecraft:knockback_resistance",base:0d},{id:"minecraft:follow_range",base:0d}],Health:60f}
+run summon minecraft:husk $x+2.0 $y+1 $z+2.0 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],attributes:[{id:"minecraft:max_health",base:60d},{id:"minecraft:knockback_resistance",base:0d},{id:"minecraft:follow_range",base:0d}],Health:60f}
+run tp @s $x+0.5 $y+1 $z+0.4 -0.0 20.0
+wait 20
+chat clear
+film start fe2_hoe 30
+wait 8
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged iframes
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged iframes
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged iframes
+wait 1
+tap key.attack
+run execute as @e[type=!minecraft:player,distance=..8] run data merge entity @s {NoAI:0b}
+wait 40
+film stop
+wait 10
+run kill @e[type=!minecraft:player]
+run fill $X-12 $Y+1 $Z-10 $X+12 $Y+6 $Z+16 minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:air
+run summon minecraft:husk $x+0.5 $y+1 $z+2.2 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],attributes:[{id:"minecraft:max_health",base:60d},{id:"minecraft:knockback_resistance",base:0d},{id:"minecraft:follow_range",base:0d}],Health:60f}
+run tp @s $x+0.5 $y+1 $z+0.4 -0.0 5.0
+wait 20
+chat clear
+film start fe2_fist 30
+wait 8
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged iframes
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged iframes
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged iframes
+wait 1
+tap key.attack
+run execute as @e[type=!minecraft:player,distance=..8] run data merge entity @s {NoAI:0b}
+wait 40
+film stop
+wait 10
+run kill @e[type=!minecraft:player]
+run fill $X-12 $Y+1 $Z-10 $X+12 $Y+6 $Z+16 minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:iron_sword
+run item replace entity @s weapon.offhand with minecraft:shield
+run summon minecraft:vindicator $x+0.5 $y+1 $z+1.9 {PersistenceRequired:1b,Rotation:[180f,0f],attributes:[{id:"minecraft:max_health",base:80d},{id:"minecraft:movement_speed",base:0d},{id:"minecraft:follow_range",base:0d}],Health:80f,HandItems:[{id:"minecraft:iron_axe",count:1},{}],equipment:{mainhand:{id:"minecraft:iron_axe",count:1}}}
+run tp @s $x+0.5 $y+1 $z+0.3 -0.0 25.0
+wait 20
+chat clear
+film start fe2_parry_riposte 30
+wait 8
+key key.use down
+wait 1
+server net.vg.combo.playtest.ComboFeelHooks#strike vindicator
+wait 6
+key key.use up
+wait 3
+tap key.attack
+wait 50
+film stop
+server net.vg.combo.playtest.ComboFeelHooks#adv
+wait 10
+wait 100
+run kill @e[type=!minecraft:player]
+run fill $X-12 $Y+1 $Z-10 $X+12 $Y+6 $Z+16 minecraft:air
+run item replace entity @s weapon.offhand with minecraft:shield
+run summon minecraft:skeleton $x+0.5 $y+1 $z+9.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],attributes:[{id:"minecraft:max_health",base:40d},{id:"minecraft:knockback_resistance",base:1d},{id:"minecraft:follow_range",base:0d}],Health:40f,equipment:{mainhand:{id:"minecraft:bow",count:1},head:{id:"minecraft:leather_helmet",count:1}}}
+run tp @s $x+0.5 $y+1 $z+0.4 -0.0 0.0
+wait 20
+chat clear
+film start fe2_parry_arrow 30
+wait 8
+key key.use down
+wait 1
+run summon minecraft:arrow $x+0.5 $y+2.6 $z+8.0
+server net.vg.combo.playtest.ComboFeelHooks#aim skeleton 1.8
+wait 12
+key key.use up
+wait 35
+film stop
+cam off
+server net.vg.combo.playtest.ComboFeelHooks#adv
+wait 10
+run kill @e[type=!minecraft:player]
+run fill $X-12 $Y+1 $Z-10 $X+12 $Y+6 $Z+16 minecraft:air
+run summon minecraft:blaze $x+0.5 $y+1 $z+9.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],attributes:[{id:"minecraft:max_health",base:40d},{id:"minecraft:knockback_resistance",base:1d},{id:"minecraft:follow_range",base:0d}],Health:40f}
+run tp @s $x+0.5 $y+1 $z+0.4 -0.0 0.0
+wait 20
+chat clear
+film start fe2_parry_fireball 30
+wait 8
+run summon minecraft:small_fireball $x+0.5 $y+2.4 $z+8.3
+server net.vg.combo.playtest.ComboFeelHooks#aim blaze 1.0
+wait 4
+key key.use down
+wait 12
+key key.use up
+wait 35
+film stop
+cam off
+wait 10
+run kill @e[type=!minecraft:player]
+run fill $X-12 $Y+1 $Z-10 $X+12 $Y+6 $Z+16 minecraft:air
+run summon minecraft:drowned $x+0.5 $y+1 $z+9.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],attributes:[{id:"minecraft:max_health",base:40d},{id:"minecraft:knockback_resistance",base:1d},{id:"minecraft:follow_range",base:0d}],Health:40f,equipment:{mainhand:{id:"minecraft:trident",count:1}}}
+run tp @s $x+0.5 $y+1 $z+0.4 -0.0 0.0
+wait 20
+chat clear
+film start fe2_parry_trident 30
+wait 8
+key key.use down
+wait 1
+run summon minecraft:trident $x+0.5 $y+2.6 $z+8.3
+server net.vg.combo.playtest.ComboFeelHooks#aim drowned 1.8
+wait 8
+key key.use up
+wait 35
+film stop
+cam off
+wait 10
+run kill @e[type=!minecraft:player]
+run fill $X-12 $Y+1 $Z-10 $X+12 $Y+6 $Z+16 minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:iron_sword
+run summon minecraft:enderman $x+0.5 $y+1 $z+2.0 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f]}
+run tp @s $x+0.5 $y+1 $z+0.4 -0.0 10.0
+wait 20
+chat clear
+film start fe2_backstab 30
+wait 8
+key key.sneak down
+wait 12
+tap key.attack
+wait 40
+key key.sneak up
+film stop
+server net.vg.combo.playtest.ComboFeelHooks#adv
+wait 10
+run kill @e[type=!minecraft:player]
+run fill $X-12 $Y+1 $Z-10 $X+12 $Y+6 $Z+16 minecraft:air
+run summon minecraft:warden $x+0.5 $y+1 $z+8.0 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+camera back
+run tp @s $x+0.5 $y+1 $z+0.4 -0.0 10.0
+wait 20
+chat clear
+film start fe2_dodge_warden 30
+wait 8
+wait 10
+key key.left down
+wait 2
+tap key.combo.dodge
+wait 1
+server net.vg.combo.playtest.ComboFeelHooks#sonic
+wait 10
+key key.left up
+wait 40
+film stop
+camera first
+server net.vg.combo.playtest.ComboFeelHooks#adv
+wait 10
+run kill @e[type=!minecraft:player]
+run fill $X-12 $Y+1 $Z-10 $X+12 $Y+6 $Z+16 minecraft:air
+server net.vg.combo.playtest.ComboFeelHooks#tire 99
+run tp @s $x+0.5 $y+1 $z+0.4 -0.0 0.0
+wait 20
+chat clear
+film start fe2_heartbeat 30
+wait 8
+wait 90
+film stop
+wait 10
+server net.vg.combo.playtest.ComboFeelHooks#adv
+wait 20
+quit

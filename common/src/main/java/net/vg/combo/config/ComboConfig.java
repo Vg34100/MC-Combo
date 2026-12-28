@@ -23,6 +23,7 @@ public final class ComboConfig {
     private static final String KEY_STAGGER_VISUAL_ENABLED = "combo.stagger_visual_enabled";
     private static final String KEY_SWORD_BLEED_DURATION_TICKS = "combo.sword_bleed_duration_ticks";
     private static final String KEY_SWORD_BLEED_AMPLIFIER = "combo.sword_bleed_amplifier";
+    private static final String KEY_REAL_BLEED_ENABLED = "combo.real_bleed_enabled";
     private static final String KEY_MACE_AOE_RADIUS = "combo.mace_aoe_radius";
     private static final String KEY_MACE_AOE_DAMAGE = "combo.mace_aoe_damage";
     private static final String KEY_PARRY_WINDOW_TICKS = "combo.parry_window_ticks";
@@ -64,6 +65,7 @@ public final class ComboConfig {
     public static final boolean DEFAULT_STAGGER_VISUAL_ENABLED = true;
     public static final int DEFAULT_SWORD_BLEED_DURATION_TICKS = 60;
     public static final int DEFAULT_SWORD_BLEED_AMPLIFIER = 0;
+    public static final boolean DEFAULT_REAL_BLEED_ENABLED = true;
     public static final double DEFAULT_MACE_AOE_RADIUS = 3.0D;
     public static final double DEFAULT_MACE_AOE_DAMAGE = 4.0D;
     // Deliberately tight — a parry should reward a just-in-time block, not "was already blocking".
@@ -136,6 +138,7 @@ public final class ComboConfig {
     public static boolean staggerVisualEnabled = DEFAULT_STAGGER_VISUAL_ENABLED;
     public static int swordBleedDurationTicks = DEFAULT_SWORD_BLEED_DURATION_TICKS;
     public static int swordBleedAmplifier = DEFAULT_SWORD_BLEED_AMPLIFIER;
+    public static boolean realBleedEnabled = DEFAULT_REAL_BLEED_ENABLED;
     public static double maceAoeRadius = DEFAULT_MACE_AOE_RADIUS;
     public static double maceAoeDamage = DEFAULT_MACE_AOE_DAMAGE;
     public static int parryWindowTicks = DEFAULT_PARRY_WINDOW_TICKS;
@@ -222,12 +225,17 @@ public final class ComboConfig {
                 "Default: " + DEFAULT_STAGGER_VISUAL_ENABLED
         ));
         provider.addKeyValuePair(new Pair<>(KEY_SWORD_BLEED_DURATION_TICKS, DEFAULT_SWORD_BLEED_DURATION_TICKS), Arrays.asList(
-                "How long (in ticks) a sword finisher's bleed (Wither) effect lasts.",
+                "How long (in ticks) a sword finisher's bleed lasts.",
                 "Default: " + DEFAULT_SWORD_BLEED_DURATION_TICKS
         ));
         provider.addKeyValuePair(new Pair<>(KEY_SWORD_BLEED_AMPLIFIER, DEFAULT_SWORD_BLEED_AMPLIFIER), Arrays.asList(
-                "Bleed (Wither) amplifier applied by a sword finisher.",
+                "Bleed strength applied by a sword finisher (each pulse deals 1 + this).",
                 "Default: " + DEFAULT_SWORD_BLEED_AMPLIFIER
+        ));
+        provider.addKeyValuePair(new Pair<>(KEY_REAL_BLEED_ENABLED, DEFAULT_REAL_BLEED_ENABLED), Arrays.asList(
+                "Whether the sword finisher's bleed is a real bleed (damage pulses with blood particles",
+                "and a wet sound) instead of vanilla's Wither effect.",
+                "Default: " + DEFAULT_REAL_BLEED_ENABLED
         ));
         provider.addKeyValuePair(new Pair<>(KEY_MACE_AOE_RADIUS, DEFAULT_MACE_AOE_RADIUS), Arrays.asList(
                 "Radius (in blocks) around the target that a mace finisher's splash damage reaches.",
@@ -368,6 +376,7 @@ public final class ComboConfig {
         staggerVisualEnabled = config.getOrDefault(KEY_STAGGER_VISUAL_ENABLED, DEFAULT_STAGGER_VISUAL_ENABLED);
         swordBleedDurationTicks = config.getOrDefault(KEY_SWORD_BLEED_DURATION_TICKS, DEFAULT_SWORD_BLEED_DURATION_TICKS);
         swordBleedAmplifier = config.getOrDefault(KEY_SWORD_BLEED_AMPLIFIER, DEFAULT_SWORD_BLEED_AMPLIFIER);
+        realBleedEnabled = config.getOrDefault(KEY_REAL_BLEED_ENABLED, DEFAULT_REAL_BLEED_ENABLED);
         maceAoeRadius = config.getOrDefault(KEY_MACE_AOE_RADIUS, DEFAULT_MACE_AOE_RADIUS);
         maceAoeDamage = config.getOrDefault(KEY_MACE_AOE_DAMAGE, DEFAULT_MACE_AOE_DAMAGE);
         parryWindowTicks = config.getOrDefault(KEY_PARRY_WINDOW_TICKS, DEFAULT_PARRY_WINDOW_TICKS);
@@ -412,6 +421,7 @@ public final class ComboConfig {
         config.set(KEY_STAGGER_VISUAL_ENABLED, staggerVisualEnabled);
         config.set(KEY_SWORD_BLEED_DURATION_TICKS, swordBleedDurationTicks);
         config.set(KEY_SWORD_BLEED_AMPLIFIER, swordBleedAmplifier);
+        config.set(KEY_REAL_BLEED_ENABLED, realBleedEnabled);
         config.set(KEY_MACE_AOE_RADIUS, maceAoeRadius);
         config.set(KEY_MACE_AOE_DAMAGE, maceAoeDamage);
         config.set(KEY_PARRY_WINDOW_TICKS, parryWindowTicks);

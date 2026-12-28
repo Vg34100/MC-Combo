@@ -20,6 +20,7 @@ import java.util.UUID;
 public final class ComboStamina {
     private static final Map<UUID, Float> CURRENT = new HashMap<>();
     private static final Map<UUID, Long> LAST_DRAIN_TICK = new HashMap<>();
+    private static final java.util.Set<UUID> WINDED = new java.util.HashSet<>();
 
     private ComboStamina() {
     }
@@ -64,6 +65,14 @@ public final class ComboStamina {
         Float previous = CURRENT.put(id, current);
         if (previous != null && previous > 0.0F && current <= 0.0F) {
             ComboFeel.outOfBreath((net.minecraft.server.level.ServerLevel) player.level(), player);
+            WINDED.add(id);
+        }
+        float fraction = (float) (current / Math.max(1.0E-3D, ComboConfig.staminaMax));
+        if (fraction < 0.25F && gameTime % (fraction < 0.1F ? 12 : 18) == 0) {
+            ComboFeel.heartbeat(player, fraction);
+        }
+        if (fraction > 0.3F && WINDED.remove(id)) {
+            ComboFeel.breath(player);
         }
         if (previous == null || Math.abs(previous - current) > 0.001F) {
             ComboNetworking.sendToPlayer(player, new ComboStaminaPayload(current, (float) ComboConfig.staminaMax));
@@ -115,5 +124,6 @@ public final class ComboStamina {
         UUID id = player.getUUID();
         CURRENT.remove(id);
         LAST_DRAIN_TICK.remove(id);
+        WINDED.remove(id);
     }
 }

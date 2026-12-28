@@ -33,8 +33,15 @@ public final class ComboParry {
         boolean blockingBefore = WAS_BLOCKING.getOrDefault(id, Boolean.FALSE);
         if (blockingNow && !blockingBefore) {
             BLOCK_START_TICK.put(id, gameTime);
+            ComboFeel.shieldRaised((ServerLevel) player.level(), player);
         }
         WAS_BLOCKING.put(id, blockingNow);
+        if (blockingNow) {
+            Long start = BLOCK_START_TICK.get(id);
+            if (start != null && gameTime - start <= ComboConfig.parryWindowTicks) {
+                ComboProjectileParry.tick(player, (ServerLevel) player.level());
+            }
+        }
     }
 
     public static void onBlockedHit(ServerPlayer defender, LivingEntity attacker, ServerLevel level) {
@@ -52,6 +59,13 @@ public final class ComboParry {
         level.playSound(null, defender.getX(), defender.getY(), defender.getZ(),
                 SoundEvents.TRIDENT_HIT, SoundSource.PLAYERS, 3.0F, 1.2F);
         ComboFeel.parry(level, defender, attacker);
+        //? if >=26.2 {
+        /*if (attacker.getType() == net.minecraft.world.entity.EntityTypes.VINDICATOR) {
+        *///? } else {
+        if (attacker.getType() == net.minecraft.world.entity.EntityType.VINDICATOR) {
+        //? }
+            ComboAdvancements.award(defender, ComboAdvancements.CLANG);
+        }
 
         double dx = defender.getX() - attacker.getX();
         double dz = defender.getZ() - attacker.getZ();
