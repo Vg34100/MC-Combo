@@ -62,6 +62,9 @@ public final class ComboStamina {
         }
 
         Float previous = CURRENT.put(id, current);
+        if (previous != null && previous > 0.0F && current <= 0.0F) {
+            ComboFeel.outOfBreath((net.minecraft.server.level.ServerLevel) player.level(), player);
+        }
         if (previous == null || Math.abs(previous - current) > 0.001F) {
             ComboNetworking.sendToPlayer(player, new ComboStaminaPayload(current, (float) ComboConfig.staminaMax));
         }

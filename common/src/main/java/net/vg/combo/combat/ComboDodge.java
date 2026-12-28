@@ -82,6 +82,7 @@ public final class ComboDodge {
 
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0F, 1.5F);
+        ComboFeel.dodge(level, player);
 
         return true;
     }

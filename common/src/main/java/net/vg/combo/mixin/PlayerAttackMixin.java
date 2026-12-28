@@ -126,6 +126,9 @@ public abstract class PlayerAttackMixin {
         if (result.advanced()) {
             serverPlayer.awardStat(ComboStats.HITS_LANDED.get(), 1);
             ComboNetworking.sendToPlayer(serverPlayer, new ComboSyncPayload(result.stage(), result.remainingTicks(), result.finisher()));
+            if (!result.finisher()) {
+                net.vg.combo.combat.ComboFeel.comboStep(serverLevel, serverPlayer, target, result.stage());
+            }
             if (result.finisher()) {
                 serverPlayer.awardStat(ComboStats.FINISHERS_LANDED.get(), 1);
                 ComboCombat.applyFinisherFeedback(serverPlayer, target, serverLevel);
