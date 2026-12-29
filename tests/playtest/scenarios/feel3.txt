@@ -1,0 +1,439 @@
+# Combo round-three check: every finisher, parry, enchant payoff and all 5 advancements,
+# one file for 1.20.1 .. 26.3 (mobs come from a hook, so no NBT syntax differences; the Warden is a plain summon so it is a normal, non-digging Warden).
+# Hooks only place the enemy / make it swing or shoot and check results; the player acts with real keys.
+world flat
+wait 80
+run gamerule sendCommandFeedback false
+run gamerule send_command_feedback false
+run gamerule doDaylightCycle false
+run gamerule advance_time false
+run gamerule doMobSpawning false
+run gamerule spawn_mobs false
+run gamerule doWeatherCycle false
+run gamerule advance_weather false
+run weather clear
+run time set 6000
+run advancement grant @s everything
+run advancement revoke @s only combo:riposte
+run advancement revoke @s only combo:clang
+run advancement revoke @s only combo:not_today
+run advancement revoke @s only combo:behind_you
+run advancement revoke @s only combo:return_to_sender
+wait 40
+toasts clear
+chat clear
+expect net.vg.combo.playtest.ComboFeelHooks#advLoaded x
+run gamemode survival
+run difficulty easy
+run clear @s
+run effect give @s minecraft:resistance 99999 4 true
+run effect give @s minecraft:saturation 99999 0 true
+camera first
+hud on
+server net.vg.combo.playtest.ComboFeelHooks#adv
+echo == sword finisher: real bleed
+run kill @e[type=!minecraft:player]
+run fill -12 -60 -10 12 -52 16 minecraft:air
+run item replace entity @s weapon.offhand with minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:iron_sword
+server net.vg.combo.playtest.ComboFeelHooks#spawn husk 0.5 -60 2.7 60
+run tp @s 0.5 -60 0.4 0.0 20.0
+wait 20
+chat clear
+film start b3_bleed 30
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+run execute as @e[type=!minecraft:player,distance=..9] run data merge entity @s {NoAI:0b}
+waitfor 40 net.vg.combo.playtest.ComboFeelHooks#watchRise husk 8
+screenshot b3_bleed
+waitfor 40 net.vg.combo.playtest.ComboFeelHooks#watchRise husk 25 keep
+wait 2
+server net.vg.combo.playtest.ComboFeelHooks#markhp husk
+expect net.vg.combo.playtest.ComboFeelHooks#roseAtLeast 0.0
+wait 20
+expect net.vg.combo.playtest.ComboFeelHooks#bled husk
+expect net.vg.combo.playtest.ComboFeelHooks#pushed husk 0.5
+expectstat combo:finishers_landed 1
+film stop
+echo == sword finisher: knockback 2, fire aspect 2, sweeping edge 3
+run kill @e[type=!minecraft:player]
+run fill -12 -60 -10 12 -52 16 minecraft:air
+run item replace entity @s weapon.offhand with minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:iron_sword
+run enchant @s minecraft:knockback 2
+run enchant @s minecraft:fire_aspect 2
+run enchant @s minecraft:sweeping_edge 3
+run enchant @s minecraft:sweeping 3
+server net.vg.combo.playtest.ComboFeelHooks#spawn husk 0.5 -60 2.7 60
+server net.vg.combo.playtest.ComboFeelHooks#spawn husk -1.8 -60 2.7 60
+server net.vg.combo.playtest.ComboFeelHooks#spawn husk 2.8 -60 2.7 60
+run tp @s 0.5 -60 0.4 0.0 20.0
+wait 20
+chat clear
+film start b3_enchants 30
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+expect net.vg.combo.playtest.ComboFeelHooks#hurt husk 60 1
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+run execute as @e[type=!minecraft:player,distance=..9] run data merge entity @s {NoAI:0b}
+wait 4
+screenshot b3_enchants
+wait 2
+expect net.vg.combo.playtest.ComboFeelHooks#fire husk 200
+expect net.vg.combo.playtest.ComboFeelHooks#hurt husk 60 3
+wait 30
+expect net.vg.combo.playtest.ComboFeelHooks#pushed husk 2.5
+expectstat combo:finishers_landed 2
+film stop
+echo == trident finisher in water
+run kill @e[type=!minecraft:player]
+run fill -12 -60 -10 12 -52 16 minecraft:air
+run item replace entity @s weapon.offhand with minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:trident
+run fill -2 -60 -2 2 -60 4 minecraft:water
+server net.vg.combo.playtest.ComboFeelHooks#spawn husk 0.5 -60 2.7 60
+run tp @s 0.5 -60 0.4 0.0 20.0
+wait 20
+chat clear
+film start b3_trident_wet 30
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+run execute as @e[type=!minecraft:player,distance=..9] run data merge entity @s {NoAI:0b}
+wait 4
+screenshot b3_trident_wet
+wait 3
+expect net.vg.combo.playtest.ComboFeelHooks#hurt husk 22 1
+wait 30
+expectstat combo:finishers_landed 3
+film stop
+echo == trident finisher dry: lunge
+run kill @e[type=!minecraft:player]
+run fill -12 -60 -10 12 -52 16 minecraft:air
+run item replace entity @s weapon.offhand with minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:trident
+server net.vg.combo.playtest.ComboFeelHooks#spawn husk 0.5 -60 2.8 60
+run tp @s 0.5 -60 0.4 0.0 20.0
+wait 20
+chat clear
+film start b3_trident_dry 30
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+pos mark
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+run execute as @e[type=!minecraft:player,distance=..9] run data merge entity @s {NoAI:0b}
+wait 4
+screenshot b3_trident_dry
+wait 6
+expectmoved 0.3
+server net.vg.combo.playtest.ComboFeelHooks#hp husk
+wait 20
+expectstat combo:finishers_landed 4
+film stop
+echo == spear finisher (versions with spears)
+run kill @e[type=!minecraft:player]
+run fill -12 -60 -10 12 -52 16 minecraft:air
+run item replace entity @s weapon.offhand with minecraft:air
+ifitem minecraft:iron_spear run item replace entity @s weapon.mainhand with minecraft:iron_spear
+ifitem minecraft:iron_spear server net.vg.combo.playtest.ComboFeelHooks#spawn husk 0.5 -60 2.9 60
+ifitem minecraft:iron_spear server net.vg.combo.playtest.ComboFeelHooks#spawn husk 0.5 -60 5.6 60
+run tp @s 0.5 -60 0.4 0.0 20.0
+wait 20
+chat clear
+film start b3_spear 30
+ifitem minecraft:iron_spear waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+ifitem minecraft:iron_spear wait 1
+ifitem minecraft:iron_spear tap key.attack
+ifitem minecraft:iron_spear waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+ifitem minecraft:iron_spear wait 1
+ifitem minecraft:iron_spear tap key.attack
+ifitem minecraft:iron_spear expect net.vg.combo.playtest.ComboFeelHooks#hurt husk 60 1
+ifitem minecraft:iron_spear waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+ifitem minecraft:iron_spear wait 1
+ifitem minecraft:iron_spear tap key.attack
+ifitem minecraft:iron_spear run execute as @e[type=!minecraft:player,distance=..9] run data merge entity @s {NoAI:0b}
+wait 3
+ifitem minecraft:iron_spear expect net.vg.combo.playtest.ComboFeelHooks#hurt husk 60 2
+wait 20
+film stop
+echo == pickaxe finisher vs armour
+run kill @e[type=!minecraft:player]
+run fill -12 -60 -10 12 -52 16 minecraft:air
+run item replace entity @s weapon.offhand with minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:iron_pickaxe
+server net.vg.combo.playtest.ComboFeelHooks#spawn zombie 0.5 -60 2.7 60 chest=minecraft:iron_chestplate head=minecraft:iron_helmet
+run tp @s 0.5 -60 0.4 0.0 20.0
+wait 20
+chat clear
+film start b3_pickaxe 30
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+run execute as @e[type=!minecraft:player,distance=..9] run data merge entity @s {NoAI:0b}
+wait 4
+screenshot b3_pickaxe
+wait 3
+expect net.vg.combo.playtest.ComboFeelHooks#hurt zombie 60 1
+wait 20
+expectstat combo:finishers_landed 5
+film stop
+echo == shovel finisher: scoop
+run kill @e[type=!minecraft:player]
+run fill -12 -60 -10 12 -52 16 minecraft:air
+run item replace entity @s weapon.offhand with minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:iron_shovel
+server net.vg.combo.playtest.ComboFeelHooks#spawn husk 0.5 -60 2.7 60
+run tp @s 0.5 -60 0.4 0.0 5.0
+wait 20
+chat clear
+film start b3_shovel 30
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+run execute as @e[type=!minecraft:player,distance=..9] run data merge entity @s {NoAI:0b}
+waitfor 40 net.vg.combo.playtest.ComboFeelHooks#watchRise husk 8
+screenshot b3_shovel
+waitfor 40 net.vg.combo.playtest.ComboFeelHooks#watchRise husk 25 keep
+expect net.vg.combo.playtest.ComboFeelHooks#roseAtLeast 0.3
+wait 30
+expectstat combo:finishers_landed 6
+film stop
+echo == hoe finisher: reap
+run kill @e[type=!minecraft:player]
+run fill -12 -60 -10 12 -52 16 minecraft:air
+run item replace entity @s weapon.offhand with minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:iron_hoe
+server net.vg.combo.playtest.ComboFeelHooks#spawn husk 0.5 -60 2.7 60
+server net.vg.combo.playtest.ComboFeelHooks#spawn husk -1.0 -60 2.0 60
+server net.vg.combo.playtest.ComboFeelHooks#spawn husk 2.0 -60 2.0 60
+run tp @s 0.5 -60 0.4 0.0 20.0
+wait 20
+chat clear
+film start b3_hoe 30
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged iframes
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged iframes
+wait 1
+tap key.attack
+expect net.vg.combo.playtest.ComboFeelHooks#hurt husk 60 1
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged iframes
+wait 1
+tap key.attack
+run execute as @e[type=!minecraft:player,distance=..9] run data merge entity @s {NoAI:0b}
+wait 4
+screenshot b3_hoe
+wait 3
+expect net.vg.combo.playtest.ComboFeelHooks#hurt husk 60 3
+wait 20
+expectstat combo:finishers_landed 7
+film stop
+echo == bare hand finisher: uppercut
+run kill @e[type=!minecraft:player]
+run fill -12 -60 -10 12 -52 16 minecraft:air
+run item replace entity @s weapon.offhand with minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:air
+server net.vg.combo.playtest.ComboFeelHooks#spawn husk 0.5 -60 2.2 60
+run tp @s 0.5 -60 0.4 0.0 5.0
+wait 20
+chat clear
+film start b3_fist 30
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged iframes
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged iframes
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged iframes
+wait 1
+tap key.attack
+run execute as @e[type=!minecraft:player,distance=..9] run data merge entity @s {NoAI:0b}
+waitfor 40 net.vg.combo.playtest.ComboFeelHooks#watchRise husk 8
+screenshot b3_fist
+waitfor 40 net.vg.combo.playtest.ComboFeelHooks#watchRise husk 25 keep
+expect net.vg.combo.playtest.ComboFeelHooks#roseAtLeast 0.3
+wait 30
+expectstat combo:finishers_landed 8
+film stop
+echo == parry a vindicator, then riposte
+run kill @e[type=!minecraft:player]
+run fill -12 -60 -10 12 -52 16 minecraft:air
+run item replace entity @s weapon.offhand with minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:iron_sword
+run item replace entity @s weapon.offhand with minecraft:shield
+server net.vg.combo.playtest.ComboFeelHooks#spawn vindicator 0.5 -60 1.9 80 main=minecraft:iron_axe
+run tp @s 0.5 -60 0.4 0.0 25.0
+wait 20
+chat clear
+film start b3_parry 30
+wait 8
+key key.use down
+waitfor 30 net.vg.combo.playtest.ComboFeelHooks#blocking x
+server net.vg.combo.playtest.ComboFeelHooks#strike vindicator
+wait 4
+key key.use up
+wait 2
+tap key.attack
+wait 4
+screenshot b3_parry
+wait 40
+screenshot b3_parry_toast
+wait 16
+film stop
+expect net.vg.combo.playtest.ComboFeelHooks#has clang
+expect net.vg.combo.playtest.ComboFeelHooks#has riposte
+expectstat combo:finishers_landed 9
+# an axe hit can put the shield on cooldown (always on 26.x, by chance before), so wait it out
+wait 110
+echo == parry an arrow back at a skeleton
+run kill @e[type=!minecraft:player]
+run fill -12 -60 -10 12 -52 16 minecraft:air
+run item replace entity @s weapon.offhand with minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:iron_sword
+run item replace entity @s weapon.offhand with minecraft:shield
+run advancement revoke @s only combo:return_to_sender
+server net.vg.combo.playtest.ComboFeelHooks#spawn skeleton 0.5 -60 9.5 40 main=minecraft:bow head=minecraft:leather_helmet
+run tp @s 0.5 -60 0.4 0.0 0.0
+wait 20
+chat clear
+film start b3_arrow 30
+key key.use down
+waitfor 30 net.vg.combo.playtest.ComboFeelHooks#blocking x
+run summon minecraft:arrow 0.5 -57.6 5.6
+server net.vg.combo.playtest.ComboFeelHooks#aim skeleton 1.8
+wait 6
+screenshot b3_arrow
+wait 9
+key key.use up
+wait 20
+expect net.vg.combo.playtest.ComboFeelHooks#has return_to_sender
+expect net.vg.combo.playtest.ComboFeelHooks#hurt skeleton 40 1
+film stop
+echo == parry a trident back at a drowned
+run kill @e[type=!minecraft:player]
+run fill -12 -60 -10 12 -52 16 minecraft:air
+run item replace entity @s weapon.offhand with minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:iron_sword
+run item replace entity @s weapon.offhand with minecraft:shield
+run advancement revoke @s only combo:return_to_sender
+server net.vg.combo.playtest.ComboFeelHooks#spawn drowned 0.5 -60 9.5 40 main=minecraft:trident head=minecraft:leather_helmet
+run tp @s 0.5 -60 0.4 0.0 0.0
+wait 20
+chat clear
+film start b3_ptrident 30
+key key.use down
+waitfor 30 net.vg.combo.playtest.ComboFeelHooks#blocking x
+run summon minecraft:trident 0.5 -57.6 5.6
+server net.vg.combo.playtest.ComboFeelHooks#aim drowned 1.8
+wait 6
+screenshot b3_ptrident
+wait 9
+key key.use up
+wait 20
+expect net.vg.combo.playtest.ComboFeelHooks#has return_to_sender
+expect net.vg.combo.playtest.ComboFeelHooks#hurt drowned 40 1
+film stop
+echo == parry a blaze fireball
+run kill @e[type=!minecraft:player]
+run fill -12 -60 -10 12 -52 16 minecraft:air
+run item replace entity @s weapon.offhand with minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:iron_sword
+run item replace entity @s weapon.offhand with minecraft:shield
+run advancement revoke @s only combo:return_to_sender
+server net.vg.combo.playtest.ComboFeelHooks#spawn blaze 0.5 -60 9.5 40 
+run tp @s 0.5 -60 0.4 0.0 0.0
+wait 20
+chat clear
+film start b3_fireball 30
+key key.use down
+waitfor 30 net.vg.combo.playtest.ComboFeelHooks#blocking x
+run summon minecraft:small_fireball 0.5 -57.8 4.6
+server net.vg.combo.playtest.ComboFeelHooks#aim blaze 1.0
+wait 6
+screenshot b3_fireball
+wait 9
+key key.use up
+wait 20
+expect net.vg.combo.playtest.ComboFeelHooks#has return_to_sender
+film stop
+echo == backstab an enderman
+run kill @e[type=!minecraft:player]
+run fill -12 -60 -10 12 -52 16 minecraft:air
+run item replace entity @s weapon.offhand with minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:iron_sword
+server net.vg.combo.playtest.ComboFeelHooks#spawn enderman 0.5 -60 2.0 40 yaw=0
+run tp @s 0.5 -60 0.4 0.0 10.0
+wait 20
+chat clear
+film start b3_backstab 30
+key key.sneak down
+wait 12
+tap key.attack
+wait 3
+screenshot b3_backstab
+wait 17
+key key.sneak up
+expect net.vg.combo.playtest.ComboFeelHooks#has behind_you
+film stop
+echo == dodge a real warden sonic boom
+run kill @e[type=!minecraft:player]
+run fill -12 -60 -10 12 -52 16 minecraft:air
+run item replace entity @s weapon.offhand with minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:iron_sword
+run summon minecraft:warden 0.5 -60 9.0
+run tp @s 0.5 -60 0.4 0.0 0.0
+wait 20
+chat clear
+camera back
+server net.vg.combo.playtest.ComboFeelHooks#anger
+film start b3_warden 30
+waitfor 200 net.vg.combo.playtest.ComboFeelHooks#boomSoon 3
+tap key.combo.dodge
+wait 4
+screenshot b3_warden1
+wait 36
+screenshot b3_warden2
+film stop
+camera first
+expect net.vg.combo.playtest.ComboFeelHooks#has not_today
+server net.vg.combo.playtest.ComboFeelHooks#adv
+wait 10
+quit
+

@@ -89,9 +89,10 @@ public final class ComboBleed {
         for (Bleed b : pulse) {
             LivingEntity t = b.target;
             ServerLevel level = (ServerLevel) t.level();
+            // 26.3 moved hurt immunity to damageCooldownTime (invulnerableTime is something else there).
             //? if >=26.3 {
-            /*int immunity = t.getInvulnerableTime();
-            t.setInvulnerableTime(0);
+            /*int immunity = t.damageCooldownTime;
+            t.damageCooldownTime = 0;
             *///? } else {
             int immunity = t.invulnerableTime;
             t.invulnerableTime = 0;
@@ -102,7 +103,7 @@ public final class ComboBleed {
             /*t.hurt(level.damageSources().generic(), b.damage);
             *///? }
             //? if >=26.3 {
-            /*t.setInvulnerableTime(immunity);
+            /*t.damageCooldownTime = immunity;
             *///? } else {
             t.invulnerableTime = immunity;
             //? }
