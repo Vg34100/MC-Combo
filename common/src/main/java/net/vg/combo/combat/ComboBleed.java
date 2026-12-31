@@ -79,9 +79,13 @@ public final class ComboBleed {
 
     private static void spray(ServerLevel level, LivingEntity target, int count, double speed) {
         if (!ComboConfig.bloodParticlesEnabled) return;
+        if (target instanceof net.minecraft.world.entity.player.Player) {
+            // Low and tight around the legs, so a bleeding player's own view stays clear. No chunks.
+            level.sendParticles(BLOOD, target.getX(), target.getY() + 0.35D, target.getZ(), Math.max(1, count / 2), 0.15D, 0.12D, 0.15D, speed * 0.5D);
+            return;
+        }
         double y = target.getY() + target.getBbHeight() * 0.6D;
         level.sendParticles(BLOOD, target.getX(), y, target.getZ(), count, 0.25D, 0.3D, 0.25D, speed);
-        if (target instanceof net.minecraft.world.entity.player.Player) return; // chunks would fill a bleeding player's own view
         level.sendParticles(ComboFeel.block(Blocks.REDSTONE_BLOCK.defaultBlockState()), target.getX(), y, target.getZ(),
                 count / 2, 0.2D, 0.25D, 0.2D, 0.1D);
     }
@@ -98,8 +102,9 @@ public final class ComboBleed {
             ServerLevel level = (ServerLevel) b.target.level();
             // Between pulses: a slow drip.
             if (b.ticksLeft % 4 == 0 && ComboConfig.bloodParticlesEnabled) {
-                level.sendParticles(BLOOD, b.target.getX(), b.target.getY() + b.target.getBbHeight() * 0.5D, b.target.getZ(),
-                        1, 0.2D, 0.25D, 0.2D, 0.0D);
+                boolean player = b.target instanceof net.minecraft.world.entity.player.Player;
+                level.sendParticles(BLOOD, b.target.getX(), b.target.getY() + (player ? 0.35D : b.target.getBbHeight() * 0.5D), b.target.getZ(),
+                        1, player ? 0.15D : 0.2D, player ? 0.12D : 0.25D, player ? 0.15D : 0.2D, 0.0D);
             }
             if (b.ticksLeft % PULSE_TICKS == 0) {
                 pulse.add(b);
