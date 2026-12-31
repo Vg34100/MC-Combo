@@ -1,0 +1,656 @@
+{
+  "combat.combo_swing": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.sweep",
+        "type": "event",
+        "volume": 0.55,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.combo_swing"
+  },
+  "combat.heavy_swing": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.ender_dragon.flap",
+        "type": "event",
+        "volume": 0.35,
+        "pitch": 1.7
+      }
+    ]
+  },
+  "combat.hit.sword": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.strong",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 1.25
+      }
+    ]
+  },
+  "combat.hit.axe": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.hit",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "combat.hit.axe.layer1": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.strong",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "combat.hit.mace": {
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.land",
+        "type": "event",
+        "volume": 0.2,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "combat.hit.trident": {
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.hit",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.1
+      }
+    ]
+  },
+  "combat.hit.spear": {
+    "sounds": [
+      {
+        "name": "minecraft:item.spear.hit",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "combat.hit.pickaxe": {
+    "sounds": [
+      {
+        "name": "minecraft:block.stone.hit",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "combat.hit.shovel": {
+    "sounds": [
+      {
+        "name": "minecraft:block.gravel.hit",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "combat.hit.hoe": {
+    "sounds": [
+      {
+        "name": "minecraft:block.crop.break",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.1
+      }
+    ]
+  },
+  "combat.hit.fist": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.weak",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "combat.hit.other": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.strong",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "combat.finisher_ready": {
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.chime",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 1.9
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.finisher_ready"
+  },
+  "combat.finisher": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.knockback",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.finisher"
+  },
+  "combat.finisher.layer1": {
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.land",
+        "type": "event",
+        "volume": 0.25,
+        "pitch": 0.5
+      }
+    ]
+  },
+  "combat.finisher.sword": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.crit",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "combat.finisher.axe": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.knockback",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "combat.finisher.axe.layer1": {
+    "sounds": [
+      {
+        "name": "minecraft:item.axe.strip",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.6
+      }
+    ]
+  },
+  "combat.finisher.mace": {
+    "sounds": [
+      {
+        "name": "minecraft:item.mace.smash_ground_heavy",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "combat.finisher.other": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.crit",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "combat.finisher_kill": {
+    "sounds": [
+      {
+        "name": "minecraft:block.bell.use",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 0.5
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.finisher_kill"
+  },
+  "combat.finisher_kill.layer1": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.crit",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.6
+      }
+    ]
+  },
+  "combat.stagger": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.big_fall",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.stagger"
+  },
+  "combat.backstab": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.bee.sting",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.backstab"
+  },
+  "combat.backstab.layer1": {
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.8
+      }
+    ]
+  },
+  "combat.parry": {
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.land",
+        "type": "event",
+        "volume": 0.45,
+        "pitch": 2.0
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.parry"
+  },
+  "combat.parry.layer1": {
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.place",
+        "type": "event",
+        "volume": 0.3,
+        "pitch": 1.8
+      }
+    ]
+  },
+  "combat.projectile_parry": {
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.land",
+        "type": "event",
+        "volume": 0.45,
+        "pitch": 2.0
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.projectile_parry"
+  },
+  "combat.projectile_parry.layer1": {
+    "sounds": [
+      {
+        "name": "minecraft:item.shield.block",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.6
+      }
+    ]
+  },
+  "combat.projectile_parry.layer2": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.deflect",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "combat.shield_ready": {
+    "sounds": [
+      {
+        "name": "minecraft:item.armor.equip_iron",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 1.8
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.shield_ready"
+  },
+  "combat.dodge": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.flap",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 1.5
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.dodge"
+  },
+  "combat.dodge.layer1": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.sweep",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.5
+      }
+    ]
+  },
+  "combat.perfect_dodge": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.enderman.teleport",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 1.9
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.perfect_dodge"
+  },
+  "combat.perfect_dodge.layer1": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.nodamage",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "combat.out_of_breath": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.horse.breathe",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.7
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.out_of_breath"
+  },
+  "combat.heartbeat": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.heartbeat",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.25
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.heartbeat"
+  },
+  "combat.catch_breath": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.breath",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 0.9
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.catch_breath"
+  },
+  "combat.bleed_cut": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.hurt_sweet_berry_bush",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.bleed_cut"
+  },
+  "combat.bleed": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.squish_small",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.bleed"
+  },
+  "combat.bleed.layer1": {
+    "sounds": [
+      {
+        "name": "minecraft:block.honey_block.slide",
+        "type": "event",
+        "volume": 0.4,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "combat.bleed_stop": {
+    "sounds": [
+      {
+        "name": "minecraft:block.honey_block.slide",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 1.8
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.bleed_stop"
+  },
+  "combat.finisher.fire": {
+    "sounds": [
+      {
+        "name": "minecraft:item.firecharge.use",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.finisher.fire"
+  },
+  "combat.finisher.trident": {
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.riptide_1",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "combat.finisher.trident.layer1": {
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.hit",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "combat.finisher.trident_storm": {
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.thunder",
+        "type": "event",
+        "volume": 0.35,
+        "pitch": 1.6
+      }
+    ]
+  },
+  "combat.finisher.spear": {
+    "sounds": [
+      {
+        "name": "minecraft:item.spear.attack",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "combat.finisher.pickaxe": {
+    "sounds": [
+      {
+        "name": "minecraft:block.stone.break",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.finisher.pickaxe"
+  },
+  "combat.finisher.pickaxe.layer1": {
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.land",
+        "type": "event",
+        "volume": 0.25,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "combat.finisher.shovel": {
+    "sounds": [
+      {
+        "name": "minecraft:item.shovel.flatten",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.finisher.shovel"
+  },
+  "combat.finisher.shovel.layer1": {
+    "sounds": [
+      {
+        "name": "minecraft:block.gravel.break",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "combat.finisher.hoe": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.sweep",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.5
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.finisher.hoe"
+  },
+  "combat.finisher.hoe.layer1": {
+    "sounds": [
+      {
+        "name": "minecraft:item.hoe.till",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.6
+      }
+    ]
+  },
+  "combat.finisher.hoe.layer2": {
+    "sounds": [
+      {
+        "name": "minecraft:block.crop.break",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "combat.finisher.fist": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.strong",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.5
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.finisher.fist"
+  },
+  "combat.finisher.fist.layer1": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.big_fall",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "combat.shield_bash": {
+    "sounds": [
+      {
+        "name": "minecraft:item.shield.block",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.shield_bash"
+  },
+  "combat.shield_bash.layer1": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.zombie.attack_wooden_door",
+        "type": "event",
+        "volume": 0.35,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "combat.shield_bash.layer2": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.knockback",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "combat.mace_shockwave": {
+    "sounds": [
+      {
+        "name": "minecraft:item.mace.smash_ground_heavy",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.combo.combat.mace_shockwave"
+  },
+  "combat.mace_shockwave.layer1": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.big_fall",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.5
+      }
+    ]
+  },
+  "combat.armor_clank": {
+    "sounds": [
+      {
+        "name": "minecraft:item.armor.equip_iron",
+        "type": "event",
+        "volume": 0.35,
+        "pitch": 0.8
+      }
+    ]
+  }
+}

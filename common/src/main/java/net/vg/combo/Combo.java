@@ -23,10 +23,12 @@ public final class Combo {
     public static void init() {
         ComboConfig.registerConfigs();
         ComboStats.register();
+        net.vg.combo.combat.ComboSounds.register();
 
         net.vg.combo.network.ComboNetworking.register();
         net.vg.combo.combat.ComboFeel.init();
         net.vg.combo.combat.ComboBleed.init();
+        net.vg.combo.combat.ComboShieldBash.init();
         if (dev.architectury.platform.Platform.getEnvironment() == dev.architectury.utils.Env.CLIENT) {
             net.vg.combo.client.ComboClientNetworking.register();
         }

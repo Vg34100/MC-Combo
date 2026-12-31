@@ -10,3 +10,23 @@ if (project.name.startsWith('1.20')) {
         }
     }
 }
+
+// Sounds that do not exist yet on older versions fall back to the nearest vanilla sound.
+def comboSoundFallbacks = project.name.startsWith('1.20') ? [
+        'minecraft:item.mace.smash_ground_heavy': 'minecraft:entity.generic.explode',
+        'minecraft:entity.breeze.deflect': 'minecraft:entity.player.attack.sweep',
+        'minecraft:item.spear.hit': 'minecraft:item.trident.hit',
+        'minecraft:item.spear.attack': 'minecraft:item.trident.throw'
+] : project.name.startsWith('1.21') ? [
+        'minecraft:item.spear.hit': 'minecraft:item.trident.hit',
+        'minecraft:item.spear.attack': 'minecraft:item.trident.throw'
+] : [:]
+if (!comboSoundFallbacks.isEmpty()) {
+    processResources {
+        filesMatching('assets/combo/sounds.json') {
+            filter { line ->
+                comboSoundFallbacks.inject(line) { text, from, to -> text.replace("\"${from}\"", "\"${to}\"") }
+            }
+        }
+    }
+}
