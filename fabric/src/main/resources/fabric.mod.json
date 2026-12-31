@@ -19,6 +19,9 @@
     ],
     "modmenu": [
       "net.vg.combo.fabric.client.ComboModMenu"
+    ],
+    "jade": [
+      "net.vg.combo.compat.jade.ComboJadePlugin"
     ]
   },
   "mixins": [
@@ -32,6 +35,7 @@
     "fabric-api": "*"
   },
   "suggests": {
-    "modmenu": "*"
+    "modmenu": "*",
+    "jade": "*"
   }
 }

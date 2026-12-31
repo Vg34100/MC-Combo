@@ -42,6 +42,9 @@ stonecutter {
         replace('ResourceLocation', 'Identifier')
         replace('GuiGraphics', 'GuiGraphicsExtractor')
         replace('MobEffects.MOVEMENT_SLOWDOWN', 'MobEffects.SLOWNESS')
+        replace('MobEffects.MOVEMENT_SPEED', 'MobEffects.SPEED')
+        replace('MobEffects.DIG_SPEED', 'MobEffects.HASTE')
+        replace('MobEffects.DIG_SLOWDOWN', 'MobEffects.MINING_FATIGUE')
     }
 }
 
@@ -50,6 +53,10 @@ repositories {
     maven { url 'https://maven.terraformersmc.com/releases/' }
     maven { url 'https://maven.neoforged.net/releases/' }
     maven { url 'https://maven.minecraftforge.net/' }
+    maven {
+        url 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
 }
 
 sourceSets.main {
@@ -155,6 +162,11 @@ dependencies {
     }
     modDependency("dev.architectury:architectury-${loader}:${required('architectury_api_version')}")
     if (isFabric) modDependency("com.terraformersmc:modmenu:${required('modmenu_version')}")
+    // Optional Jade look-at tooltip: compile only, plus a dev runtime copy. Never bundled or staged for release smoke.
+    def jade = "maven.modrinth:jade:${required('jade_version')}"
+    def jadeDev = providers.gradleProperty('jade_dev').getOrElse(matrix.getProperty('jade_dev', 'true')).toBoolean()
+    add(legacy ? 'modCompileOnly' : 'compileOnly', jade)
+    if (jadeDev) add(legacy ? 'modLocalRuntime' : 'localRuntime', jade)
 }
 
 java {
@@ -243,6 +255,7 @@ if (isFabric || loader in ['forge', 'neoforge']) {
                     if (zip.getEntry('net/vg/combo/Combo.class')) {
                         throw new GradleException("Unexpected extra Combo jar: ${jar}")
                     }
+                    if (jar.name.toLowerCase().startsWith('jade')) return false // optional, release smoke runs without it
                     isFabric
                             ? zip.getEntry('fabric.mod.json') != null && !jar.name.startsWith('fabric-loader-')
                             : zip.getEntry('META-INF/neoforge.mods.toml') != null || zip.getEntry('META-INF/mods.toml') != null
