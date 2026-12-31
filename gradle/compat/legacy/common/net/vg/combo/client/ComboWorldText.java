@@ -77,7 +77,12 @@ public final class ComboWorldText {
             framePoses.mulPose(frameCamera.rotation());
             // Match DrawableGizmoPrimitives' text units, handedness and alignment.
             float worldScale = scale / 16.0F;
+            //? if >=1.21 {
             framePoses.scale(worldScale, -worldScale, worldScale);
+            //? } else {
+            /*// 1.20.1's camera rotation faces the other way (vanilla name tags flip x for it).
+            framePoses.scale(-worldScale, -worldScale, worldScale);
+            *///? }
             float fontX = centered ? -font.width(text) / 2.0F : -0.5F / scale;
             font.drawInBatch(text, fontX, 0.0F, color, false,
                     framePoses.last().pose(), frameBuffers, Font.DisplayMode.SEE_THROUGH,

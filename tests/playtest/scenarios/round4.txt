@@ -144,19 +144,22 @@ server net.vg.combo.playtest.ComboFeelHooks#spawn zombie -1.8 -60 3.2 200
 server net.vg.combo.playtest.ComboFeelHooks#spawn zombie 2.8 -60 3.2 200
 run tp @s 0.5 -60 0.4 0.0 20.0
 wait 20
-client net.vg.combo.playtest.ComboRound4Hooks#cfg timeoutSlackTicks 30
+client net.vg.combo.playtest.ComboRound4Hooks#cfg timeoutSlackTicks 150
 film start r4_mace 30
 ifitem minecraft:mace waitfor 120 net.vg.combo.playtest.ComboFeelHooks#charged x
+ifitem minecraft:mace wait 1
 ifitem minecraft:mace tap key.attack
 ifitem minecraft:mace waitfor 120 net.vg.combo.playtest.ComboFeelHooks#charged x
+ifitem minecraft:mace wait 1
 ifitem minecraft:mace tap key.attack
 ifitem minecraft:mace waitfor 120 net.vg.combo.playtest.ComboFeelHooks#charged x
-ifitem minecraft:mace run tp @s 0.5 -56.5 0.6 0.0 60.0
-ifitem minecraft:mace wait 9
+ifitem minecraft:mace run tp @s 0.5 -56.5 1.3 0.0 60.0
+ifitem minecraft:mace wait 5
 ifitem minecraft:mace tap key.attack
 ifitem minecraft:mace wait 2
 ifitem minecraft:mace screenshot r4_mace
 ifitem minecraft:mace expect net.vg.combo.playtest.ComboRound4Hooks#airborne zombie 1
+ifitem minecraft:mace expectstat combo:finishers_landed 2
 wait 30
 film stop
 quit

@@ -134,4 +134,11 @@ public final class ComboRound4Hooks {
         Playtest.note("AIRBORNE " + a[0] + " " + n);
         return n >= Integer.parseInt(a[1]);
     }
+
+    /** client ...#stage x : logs the client combo stage, ticks left and whether the last hit was a finisher. */
+    public static void stage(Minecraft mc, String args) {
+        Playtest.note("STAGE " + net.vg.combo.client.ComboClientState.stage() + " left=" + net.vg.combo.client.ComboClientState.remainingTicks()
+                + " finisher=" + net.vg.combo.client.ComboClientState.finisher()
+                + " fall=" + (mc.player == null ? 0 : mc.player.fallDistance) + " ground=" + (mc.player != null && mc.player.onGround()));
+    }
 }

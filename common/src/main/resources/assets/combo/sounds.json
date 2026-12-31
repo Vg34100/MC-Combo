@@ -18,7 +18,8 @@
         "volume": 0.35,
         "pitch": 1.7
       }
-    ]
+    ],
+    "subtitle": "subtitles.combo.combat.combo_swing"
   },
   "combat.hit.sword": {
     "sounds": [
@@ -28,7 +29,8 @@
         "volume": 0.6,
         "pitch": 1.25
       }
-    ]
+    ],
+    "subtitle": "subtitles.entity.player.attack.strong"
   },
   "combat.hit.axe": {
     "sounds": [
@@ -38,7 +40,8 @@
         "volume": 0.9,
         "pitch": 0.7
       }
-    ]
+    ],
+    "subtitle": "subtitles.entity.player.attack.strong"
   },
   "combat.hit.axe.layer1": {
     "sounds": [
@@ -58,7 +61,8 @@
         "volume": 0.2,
         "pitch": 0.7
       }
-    ]
+    ],
+    "subtitle": "subtitles.entity.player.attack.strong"
   },
   "combat.hit.trident": {
     "sounds": [
@@ -68,7 +72,8 @@
         "volume": 0.7,
         "pitch": 1.1
       }
-    ]
+    ],
+    "subtitle": "subtitles.entity.player.attack.strong"
   },
   "combat.hit.spear": {
     "sounds": [
@@ -78,7 +83,8 @@
         "volume": 0.7,
         "pitch": 1.0
       }
-    ]
+    ],
+    "subtitle": "subtitles.entity.player.attack.strong"
   },
   "combat.hit.pickaxe": {
     "sounds": [
@@ -88,7 +94,8 @@
         "volume": 1.0,
         "pitch": 0.9
       }
-    ]
+    ],
+    "subtitle": "subtitles.entity.player.attack.strong"
   },
   "combat.hit.shovel": {
     "sounds": [
@@ -98,7 +105,8 @@
         "volume": 1.0,
         "pitch": 0.9
       }
-    ]
+    ],
+    "subtitle": "subtitles.entity.player.attack.strong"
   },
   "combat.hit.hoe": {
     "sounds": [
@@ -108,7 +116,8 @@
         "volume": 1.0,
         "pitch": 1.1
       }
-    ]
+    ],
+    "subtitle": "subtitles.entity.player.attack.strong"
   },
   "combat.hit.fist": {
     "sounds": [
@@ -118,7 +127,8 @@
         "volume": 0.9,
         "pitch": 0.7
       }
-    ]
+    ],
+    "subtitle": "subtitles.entity.player.attack.strong"
   },
   "combat.hit.other": {
     "sounds": [
@@ -128,7 +138,8 @@
         "volume": 0.5,
         "pitch": 1.0
       }
-    ]
+    ],
+    "subtitle": "subtitles.entity.player.attack.strong"
   },
   "combat.finisher_ready": {
     "sounds": [
@@ -170,7 +181,8 @@
         "volume": 1.0,
         "pitch": 1.0
       }
-    ]
+    ],
+    "subtitle": "subtitles.combo.combat.finisher"
   },
   "combat.finisher.axe": {
     "sounds": [
@@ -180,7 +192,8 @@
         "volume": 1.0,
         "pitch": 0.8
       }
-    ]
+    ],
+    "subtitle": "subtitles.combo.combat.finisher"
   },
   "combat.finisher.axe.layer1": {
     "sounds": [
@@ -200,7 +213,8 @@
         "volume": 1.0,
         "pitch": 1.0
       }
-    ]
+    ],
+    "subtitle": "subtitles.combo.combat.finisher"
   },
   "combat.finisher.other": {
     "sounds": [
@@ -210,7 +224,8 @@
         "volume": 1.0,
         "pitch": 0.9
       }
-    ]
+    ],
+    "subtitle": "subtitles.combo.combat.finisher"
   },
   "combat.finisher_kill": {
     "sounds": [
@@ -465,7 +480,8 @@
         "volume": 0.7,
         "pitch": 1.3
       }
-    ]
+    ],
+    "subtitle": "subtitles.combo.combat.finisher"
   },
   "combat.finisher.trident.layer1": {
     "sounds": [
@@ -485,7 +501,8 @@
         "volume": 0.35,
         "pitch": 1.6
       }
-    ]
+    ],
+    "subtitle": "subtitles.combo.combat.finisher"
   },
   "combat.finisher.spear": {
     "sounds": [
@@ -495,7 +512,8 @@
         "volume": 1.0,
         "pitch": 0.8
       }
-    ]
+    ],
+    "subtitle": "subtitles.combo.combat.finisher"
   },
   "combat.finisher.pickaxe": {
     "sounds": [
@@ -651,6 +669,7 @@
         "volume": 0.35,
         "pitch": 0.8
       }
-    ]
+    ],
+    "subtitle": "subtitles.item.armor.equip"
   }
 }
