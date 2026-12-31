@@ -62,7 +62,7 @@ public final class ComboClientNetworking {
     }
 
     private static void accept(ComboDamagePopupPayload payload) {
-        if (ComboConfig.damagePopupEnabled) ComboDamagePopups.enqueue(payload.entityId(), payload.damage(), payload.finisher());
+        if (ComboConfig.damagePopupEnabled) ComboDamagePopups.enqueue(payload.entityId(), payload.damage(), payload.kind(), payload.killed());
     }
 
     private static void accept(ComboStaggerPayload payload) {

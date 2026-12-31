@@ -103,7 +103,7 @@ public final class ComboFinishers {
             // Vanilla Fire Aspect burns 4s per level; a finisher doubles it.
             int ticks = 20 * 8 * fire;
             target.setRemainingFireTicks(Math.max(target.getRemainingFireTicks(), ticks));
-            ComboFeel.play(level, target, SoundEvents.FIRECHARGE_USE, 0.8F, 0.8F);
+            ComboSounds.play(level, target, ComboSounds.FINISHER_FIRE, 1.0F, 1.0F);
             ComboFeel.burst(level, ParticleTypes.FLAME, target, 0.5D, 20, 0.3D, 0.06D);
         }
 
@@ -119,11 +119,47 @@ public final class ComboFinishers {
 
     private static void hurtExtra(ServerPlayer player, LivingEntity victim, float damage) {
         ServerLevel level = (ServerLevel) victim.level();
+        float before = victim.getHealth();
         //? if >=26.1 {
         victim.hurtServer(level, player.damageSources().playerAttack(player), damage);
         //? } else {
         /*victim.hurt(player.damageSources().playerAttack(player), damage);
         *///? }
+        float dealt = before - victim.getHealth();
+        if (dealt > 0.0F) {
+            net.vg.combo.network.ComboNetworking.sendToPlayer(player, new net.vg.combo.network.ComboDamagePopupPayload(
+                    victim.getId(), dealt, net.vg.combo.network.ComboDamagePopupPayload.SPLASH, victim.isDeadOrDying()));
+        }
+    }
+
+    /**
+     * A mace finisher that lands as a falling smash: a ring of the ground block's dust rolls out and
+     * pops everything in the splash radius up, under a pitched-down heavy smash.
+     */
+    public static void maceShockwave(ServerPlayer player, Entity target, ServerLevel level) {
+        double radius = Math.max(2.0D, net.vg.combo.config.ComboConfig.maceAoeRadius + 1.0D);
+        ComboSounds.play(level, target, ComboSounds.MACE_SHOCKWAVE, 1.0F, 1.0F);
+        net.minecraft.core.BlockPos below = net.minecraft.core.BlockPos.containing(target.getX(), target.getY() - 0.2D, target.getZ());
+        net.minecraft.world.level.block.state.BlockState ground = level.getBlockState(below);
+        if (ground.isAir()) ground = Blocks.DIRT.defaultBlockState();
+        for (int ring = 1; ring <= 3; ring++) {
+            double r = radius * ring / 3.0D;
+            int points = 10 + ring * 8;
+            for (int i = 0; i < points; i++) {
+                double a = Math.PI * 2.0D * i / points;
+                level.sendParticles(ComboFeel.block(ground), target.getX() + Math.cos(a) * r, target.getY() + 0.1D,
+                        target.getZ() + Math.sin(a) * r, 2, 0.1D, 0.05D, 0.1D, 0.05D);
+            }
+        }
+        level.sendParticles(ParticleTypes.EXPLOSION, target.getX(), target.getY() + 0.3D, target.getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
+        AABB area = target.getBoundingBox().inflate(radius, 1.0D, radius);
+        for (LivingEntity nearby : level.getEntities(EntityTypeTest.forClass(LivingEntity.class), area,
+                e -> e != player && e.isAlive() && !e.isAlliedTo(player) && e.onGround())) {
+            double dist = Math.sqrt(nearby.distanceToSqr(target));
+            double pop = 0.55D * (1.0D - Math.min(1.0D, dist / (radius + 1.0D))) + 0.25D;
+            nearby.push(0.0D, pop, 0.0D);
+            ComboFeel.markMoved(nearby);
+        }
     }
 
     /** Sweeping Edge: the sword finisher's slash carries on into everything around the target. */
@@ -148,10 +184,9 @@ public final class ComboFinishers {
             player.push(flat.x * 0.55D, 0.05D, flat.z * 0.55D);
             player.connection.send(new ClientboundSetEntityMotionPacket(player));
         }
-        ComboFeel.play(level, player, SoundEvents.TRIDENT_RIPTIDE_1, 0.7F, 1.3F);
-        ComboFeel.play(level, target, SoundEvents.TRIDENT_HIT, 1.0F, 0.8F);
+        ComboSounds.play(level, target, ComboSounds.FINISHER_TRIDENT, 1.0F, 1.0F);
         if (tridentEmpowered(player)) {
-            ComboFeel.play(level, target, SoundEvents.TRIDENT_THUNDER, 0.35F, 1.6F);
+            ComboSounds.play(level, target, ComboSounds.FINISHER_TRIDENT_STORM, 1.0F, 1.0F);
             ComboFeel.burst(level, ParticleTypes.SPLASH, target, 0.6D, 40, 0.4D, 0.3D);
             ComboFeel.burst(level, ParticleTypes.BUBBLE_POP, target, 0.6D, 20, 0.4D, 0.1D);
             ComboFeel.burst(level, ParticleTypes.ELECTRIC_SPARK, target, 0.6D, 12, 0.3D, 0.3D);
@@ -162,11 +197,7 @@ public final class ComboFinishers {
 
     /** Spear: skewers through, also hitting whatever stands right behind the target. */
     private static void spear(ServerPlayer player, Entity target, ServerLevel level) {
-        //? if >=26.1 {
-        ComboFeel.play(level, player, SoundEvents.SPEAR_ATTACK, 1.0F, 0.8F);
-        //? } else {
-        /*ComboFeel.play(level, player, SoundEvents.TRIDENT_THROW, 1.0F, 0.8F);
-        *///? }
+        ComboSounds.play(level, player, ComboSounds.FINISHER_SPEAR, 1.0F, 1.0F);
         Vec3 dir = target.position().subtract(player.position());
         dir = new Vec3(dir.x, 0.0D, dir.z);
         if (dir.lengthSqr() < 1.0E-4) return;
@@ -187,8 +218,7 @@ public final class ComboFinishers {
 
     /** Pickaxe: cracks armour, with stone chips and a hard clank. */
     private static void pickaxe(Entity target, ServerLevel level) {
-        ComboFeel.play(level, target, SoundEvents.STONE_BREAK, 1.0F, 0.7F);
-        ComboFeel.play(level, target, SoundEvents.ANVIL_LAND, 0.25F, 1.4F);
+        ComboSounds.play(level, target, ComboSounds.FINISHER_PICKAXE, 1.0F, 1.0F);
         ComboFeel.burst(level, ComboFeel.block(Blocks.STONE.defaultBlockState()), target, 0.6D, 24, 0.3D, 0.15D);
         if (target instanceof LivingEntity living && living.getArmorValue() > 0) {
             ComboFeel.burst(level, ComboFeel.block(Blocks.IRON_BLOCK.defaultBlockState()), target, 0.7D, 16, 0.3D, 0.15D);
@@ -197,17 +227,14 @@ public final class ComboFinishers {
 
     /** Shovel: scoops the target up off its feet in a cloud of dirt. */
     private static void shovel(Entity target, ServerLevel level) {
-        ComboFeel.play(level, target, SoundEvents.SHOVEL_FLATTEN, 1.0F, 0.7F);
-        ComboFeel.play(level, target, SoundEvents.GRAVEL_BREAK, 1.0F, 0.8F);
+        ComboSounds.play(level, target, ComboSounds.FINISHER_SHOVEL, 1.0F, 1.0F);
         level.sendParticles(ComboFeel.block(Blocks.DIRT.defaultBlockState()), target.getX(), target.getY() + 0.2D, target.getZ(),
                 30, 0.4D, 0.2D, 0.4D, 0.2D);
     }
 
     /** Hoe: a scythe reap that cuts everything in a wide arc in front of you. */
     private static void hoe(ServerPlayer player, Entity target, ServerLevel level) {
-        ComboFeel.play(level, player, SoundEvents.PLAYER_ATTACK_SWEEP, 1.0F, 0.5F);
-        ComboFeel.play(level, player, SoundEvents.HOE_TILL, 1.0F, 0.6F);
-        ComboFeel.play(level, target, SoundEvents.CROP_BREAK, 1.0F, 0.7F);
+        ComboSounds.play(level, player, ComboSounds.FINISHER_HOE, 1.0F, 1.0F);
         Vec3 look = player.getLookAngle();
         Vec3 flatLook = new Vec3(look.x, 0.0D, look.z).normalize();
         for (int i = -3; i <= 3; i++) {
@@ -229,8 +256,7 @@ public final class ComboFinishers {
 
     /** Bare hand: an uppercut that pops the target up. */
     private static void fist(Entity target, ServerLevel level) {
-        ComboFeel.play(level, target, SoundEvents.PLAYER_ATTACK_STRONG, 1.0F, 0.5F);
-        ComboFeel.play(level, target, SoundEvents.GENERIC_BIG_FALL, 0.6F, 1.4F);
+        ComboSounds.play(level, target, ComboSounds.FINISHER_FIST, 1.0F, 1.0F);
         ComboFeel.burst(level, ParticleTypes.POOF, target, 0.3D, 10, 0.25D, 0.05D);
     }
 }

@@ -21,13 +21,15 @@ public final class ComboStamina {
     private static final Map<UUID, Float> CURRENT = new HashMap<>();
     private static final Map<UUID, Long> LAST_DRAIN_TICK = new HashMap<>();
     private static final java.util.Set<UUID> WINDED = new java.util.HashSet<>();
+    private static final Map<UUID, Float> SENT_MAX = new HashMap<>();
 
     private ComboStamina() {
     }
 
     public static void tick(ServerPlayer player, long gameTime) {
         UUID id = player.getUUID();
-        float current = CURRENT.getOrDefault(id, (float) ComboConfig.staminaMax);
+        float max = ComboBody.maxStamina(player);
+        float current = Math.min(max, CURRENT.getOrDefault(id, max));
         boolean drained = false;
 
         if (player.isSprinting()) {
@@ -58,24 +60,26 @@ public final class ComboStamina {
         } else {
             long lastDrain = LAST_DRAIN_TICK.getOrDefault(id, gameTime);
             if (gameTime - lastDrain >= ComboConfig.staminaRegenDelayTicks) {
-                current = Math.min((float) ComboConfig.staminaMax, current + (float) ComboConfig.staminaRegenPerTick);
+                current = Math.min(max, current + (float) (ComboConfig.staminaRegenPerTick * ComboBody.regenMultiplier(player)));
             }
         }
+        current = Math.max(0.0F, current - ComboBody.hungerDrain(player));
 
         Float previous = CURRENT.put(id, current);
         if (previous != null && previous > 0.0F && current <= 0.0F) {
             ComboFeel.outOfBreath((net.minecraft.server.level.ServerLevel) player.level(), player);
             WINDED.add(id);
         }
-        float fraction = (float) (current / Math.max(1.0E-3D, ComboConfig.staminaMax));
+        float fraction = current / Math.max(1.0E-3F, max);
         if (fraction < 0.25F && gameTime % (fraction < 0.1F ? 12 : 18) == 0) {
             ComboFeel.heartbeat(player, fraction);
         }
         if (fraction > 0.3F && WINDED.remove(id)) {
             ComboFeel.breath(player);
         }
-        if (previous == null || Math.abs(previous - current) > 0.001F) {
-            ComboNetworking.sendToPlayer(player, new ComboStaminaPayload(current, (float) ComboConfig.staminaMax));
+        Float sentMax = SENT_MAX.put(id, max);
+        if (previous == null || Math.abs(previous - current) > 0.001F || sentMax == null || Math.abs(sentMax - max) > 0.001F) {
+            ComboNetworking.sendToPlayer(player, new ComboStaminaPayload(current, max));
         }
     }
 
@@ -99,7 +103,7 @@ public final class ComboStamina {
         current -= amount;
         CURRENT.put(id, current);
         LAST_DRAIN_TICK.put(id, player.level().getGameTime());
-        ComboNetworking.sendToPlayer(player, new ComboStaminaPayload(current, (float) ComboConfig.staminaMax));
+        ComboNetworking.sendToPlayer(player, new ComboStaminaPayload(current, ComboBody.maxStamina(player)));
         return true;
     }
 
@@ -116,7 +120,7 @@ public final class ComboStamina {
         CURRENT.put(id, updated);
         LAST_DRAIN_TICK.put(id, player.level().getGameTime());
         if (Math.abs(current - updated) > 0.001F) {
-            ComboNetworking.sendToPlayer(player, new ComboStaminaPayload(updated, (float) ComboConfig.staminaMax));
+            ComboNetworking.sendToPlayer(player, new ComboStaminaPayload(updated, ComboBody.maxStamina(player)));
         }
     }
 
@@ -125,5 +129,6 @@ public final class ComboStamina {
         CURRENT.remove(id);
         LAST_DRAIN_TICK.remove(id);
         WINDED.remove(id);
+        SENT_MAX.remove(id);
     }
 }

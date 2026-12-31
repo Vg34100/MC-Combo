@@ -14,7 +14,9 @@ public final class ComboCameraShake {
     private ComboCameraShake() {}
 
     public static void kick(float amount) {
-        strength = amount;
+        int setting = net.vg.combo.config.ComboConfig.cameraShake;
+        if (setting <= 0) return;
+        strength = amount * (setting == 1 ? 0.45F : 1.0F);
         step = 0;
     }
 
