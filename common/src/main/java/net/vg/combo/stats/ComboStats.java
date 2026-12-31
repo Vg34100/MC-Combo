@@ -25,6 +25,10 @@ public final class ComboStats {
             CUSTOM_STATS.register("damage_dealt",
                     () -> net.vg.combo.util.ComboIds.id("damage_dealt"));
 
+    public static final RegistrySupplier<Identifier> SHIELD_BASHES =
+            CUSTOM_STATS.register("shield_bashes",
+                    () -> net.vg.combo.util.ComboIds.id("shield_bashes"));
+
     private ComboStats() {
     }
 
@@ -37,5 +41,6 @@ public final class ComboStats {
         Stats.CUSTOM.get(HITS_LANDED.get(), StatFormatter.DEFAULT);
         Stats.CUSTOM.get(FINISHERS_LANDED.get(), StatFormatter.DEFAULT);
         Stats.CUSTOM.get(DAMAGE_DEALT.get(), StatFormatter.DEFAULT);
+        Stats.CUSTOM.get(SHIELD_BASHES.get(), StatFormatter.DEFAULT);
     }
 }

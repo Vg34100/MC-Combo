@@ -5,6 +5,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.gizmos.Gizmos;
 //? }
 import net.minecraft.world.entity.Entity;
+import net.vg.combo.config.ComboConfig;
+import net.vg.combo.network.ComboDamagePopupPayload;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -20,11 +22,16 @@ import java.util.Map;
  * network receiver can't call them directly.
  */
 public final class ComboDamagePopups {
-    private static final int FINISHER_COLOR = 0xFFFFAA00;
-    private static final int NORMAL_COLOR = 0xFFFFFFFF;
-    private static final float NORMAL_SCALE = 0.6F;
-    private static final float FINISHER_SCALE = 0.9F;
-    private static final int PERSIST_MILLIS = 900;
+    // Vanilla chat colours, so the numbers read like the game's own text.
+    private static final int WHITE = 0xFFFFFFFF;        // normal hit
+    private static final int YELLOW = 0xFFFFFF55;       // finisher
+    private static final int DARK_RED = 0xFFAA0000;     // bleed
+    private static final int GOLD = 0xFFFFAA00;         // fire
+    private static final int LIGHT_PURPLE = 0xFFFF55FF; // backstab
+    private static final int GRAY = 0xFFAAAAAA;         // sweep / reap / skewer / mace splash
+    private static final float NORMAL_SCALE = 0.5F;
+    private static final float FINISHER_SCALE = 0.7F;
+    private static final int PERSIST_MILLIS = 700;
     private static final int MAX_STACK_LINES = 4;
 
     private static final Deque<Pending> QUEUE = new ArrayDeque<>();
@@ -35,10 +42,23 @@ public final class ComboDamagePopups {
     private ComboDamagePopups() {
     }
 
-    public static void enqueue(int entityId, float damage, boolean finisher) {
-        String text = String.format("%.1f", damage);
-        int color = finisher ? FINISHER_COLOR : NORMAL_COLOR;
-        float scale = finisher ? FINISHER_SCALE : NORMAL_SCALE;
+    public static void enqueue(int entityId, float damage, int kind, boolean killed) {
+        boolean important = kind == ComboDamagePopupPayload.FINISHER || kind == ComboDamagePopupPayload.BACKSTAB || killed;
+        if (!important && !ComboConfig.damagePopupAllHits) {
+            return;
+        }
+        int color = switch (kind) {
+            case ComboDamagePopupPayload.FINISHER -> YELLOW;
+            case ComboDamagePopupPayload.BLEED -> DARK_RED;
+            case ComboDamagePopupPayload.FIRE -> GOLD;
+            case ComboDamagePopupPayload.BACKSTAB -> LIGHT_PURPLE;
+            case ComboDamagePopupPayload.SPLASH -> GRAY;
+            default -> WHITE;
+        };
+        String number = damage >= 10.0F || damage == Math.floor(damage)
+                ? String.valueOf(Math.round(damage)) : String.format(java.util.Locale.ROOT, "%.1f", damage);
+        String text = killed ? "\u2620 " + number : number;
+        float scale = kind == ComboDamagePopupPayload.FINISHER || killed ? FINISHER_SCALE : NORMAL_SCALE;
         QUEUE.add(new Pending(entityId, text, color, scale));
     }
 

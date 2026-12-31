@@ -52,6 +52,61 @@ public final class ComboConfig {
     private static final String KEY_DODGE_INVULNERABILITY_TICKS = "combo.dodge_invulnerability_ticks";
     private static final String KEY_DODGE_COOLDOWN_TICKS = "combo.dodge_cooldown_ticks";
 
+    private static final String KEY_STAMINA_HUD_ENABLED = "combo.stamina_hud_enabled";
+    private static final String KEY_STAMINA_HUD_OFFSET_X = "combo.stamina_hud_offset_x";
+    private static final String KEY_STAMINA_HUD_OFFSET_Y = "combo.stamina_hud_offset_y";
+    private static final String KEY_COMBO_COUNTER_ENABLED = "combo.combo_counter_enabled";
+    private static final String KEY_COMBO_COUNTER_OFFSET_X = "combo.combo_counter_offset_x";
+    private static final String KEY_COMBO_COUNTER_OFFSET_Y = "combo.combo_counter_offset_y";
+    private static final String KEY_DAMAGE_POPUP_ALL_HITS = "combo.damage_popup_all_hits";
+    private static final String KEY_CAMERA_SHAKE = "combo.camera_shake";
+    private static final String KEY_HIT_STOP_TICKS = "combo.hit_stop_ticks";
+    private static final String KEY_BLOOD_PARTICLES_ENABLED = "combo.blood_particles_enabled";
+    private static final String KEY_BLEED_CURED_BY_HONEY_AND_MILK = "combo.bleed_cured_by_honey_and_milk";
+    private static final String KEY_PVP_BLEED_ENABLED = "combo.pvp_bleed_enabled";
+    private static final String KEY_ARMOR_WEIGHT_ENABLED = "combo.armor_weight_enabled";
+    private static final String KEY_STAMINA_EFFECTS_ENABLED = "combo.stamina_effects_enabled";
+    private static final String KEY_SHIELD_BASH_ENABLED = "combo.shield_bash_enabled";
+    private static final String KEY_SHIELD_BASH_STAMINA_COST = "combo.shield_bash_stamina_cost";
+    private static final String KEY_SHIELD_BASH_STRENGTH = "combo.shield_bash_strength";
+    private static final String KEY_MACE_SMASH_SHOCKWAVE_ENABLED = "combo.mace_smash_shockwave_enabled";
+
+    public static final int HUD_OFFSET_LIMIT = 400;
+    public static final boolean DEFAULT_STAMINA_HUD_ENABLED = true;
+    public static final boolean DEFAULT_COMBO_COUNTER_ENABLED = true;
+    public static final boolean DEFAULT_DAMAGE_POPUP_ALL_HITS = false;
+    /** 0 = off, 1 = low, 2 = normal. */
+    public static final int DEFAULT_CAMERA_SHAKE = 2;
+    public static final int DEFAULT_HIT_STOP_TICKS = 3;
+    public static final boolean DEFAULT_BLOOD_PARTICLES_ENABLED = true;
+    public static final boolean DEFAULT_BLEED_CURED_BY_HONEY_AND_MILK = true;
+    public static final boolean DEFAULT_PVP_BLEED_ENABLED = true;
+    public static final boolean DEFAULT_ARMOR_WEIGHT_ENABLED = true;
+    public static final boolean DEFAULT_STAMINA_EFFECTS_ENABLED = true;
+    public static final boolean DEFAULT_SHIELD_BASH_ENABLED = true;
+    public static final double DEFAULT_SHIELD_BASH_STAMINA_COST = 20.0D;
+    public static final double DEFAULT_SHIELD_BASH_STRENGTH = 1.0D;
+    public static final boolean DEFAULT_MACE_SMASH_SHOCKWAVE_ENABLED = true;
+
+    public static boolean staminaHudEnabled = DEFAULT_STAMINA_HUD_ENABLED;
+    public static int staminaHudOffsetX = 0;
+    public static int staminaHudOffsetY = 0;
+    public static boolean comboCounterEnabled = DEFAULT_COMBO_COUNTER_ENABLED;
+    public static int comboCounterOffsetX = 0;
+    public static int comboCounterOffsetY = 0;
+    public static boolean damagePopupAllHits = DEFAULT_DAMAGE_POPUP_ALL_HITS;
+    public static int cameraShake = DEFAULT_CAMERA_SHAKE;
+    public static int hitStopTicks = DEFAULT_HIT_STOP_TICKS;
+    public static boolean bloodParticlesEnabled = DEFAULT_BLOOD_PARTICLES_ENABLED;
+    public static boolean bleedCuredByHoneyAndMilk = DEFAULT_BLEED_CURED_BY_HONEY_AND_MILK;
+    public static boolean pvpBleedEnabled = DEFAULT_PVP_BLEED_ENABLED;
+    public static boolean armorWeightEnabled = DEFAULT_ARMOR_WEIGHT_ENABLED;
+    public static boolean staminaEffectsEnabled = DEFAULT_STAMINA_EFFECTS_ENABLED;
+    public static boolean shieldBashEnabled = DEFAULT_SHIELD_BASH_ENABLED;
+    public static double shieldBashStaminaCost = DEFAULT_SHIELD_BASH_STAMINA_COST;
+    public static double shieldBashStrength = DEFAULT_SHIELD_BASH_STRENGTH;
+    public static boolean maceSmashShockwaveEnabled = DEFAULT_MACE_SMASH_SHOCKWAVE_ENABLED;
+
     public static final double DEFAULT_MIN_ATTACK_STRENGTH = 0.90D;
     public static final int DEFAULT_TIMEOUT_SLACK_TICKS = 6;
     public static final double DEFAULT_FINISHER_DAMAGE_MULTIPLIER = 1.75D;
@@ -358,6 +413,82 @@ public final class ComboConfig {
                 "Default: " + DEFAULT_DODGE_COOLDOWN_TICKS
         ));
 
+        provider.addKeyValuePair(new Pair<>(KEY_STAMINA_HUD_ENABLED, DEFAULT_STAMINA_HUD_ENABLED), Arrays.asList(
+                "Show the stamina row above the hunger bar (it hides while stamina is full). Client display only.",
+                "Default: " + DEFAULT_STAMINA_HUD_ENABLED
+        ));
+        provider.addKeyValuePair(new Pair<>(KEY_STAMINA_HUD_OFFSET_X, 0), Arrays.asList(
+                "Moves the stamina row sideways, in GUI pixels (negative = left). Range: -" + HUD_OFFSET_LIMIT + " to " + HUD_OFFSET_LIMIT + ".",
+                "Default: 0"
+        ));
+        provider.addKeyValuePair(new Pair<>(KEY_STAMINA_HUD_OFFSET_Y, 0), Arrays.asList(
+                "Moves the stamina row up or down, in GUI pixels (negative = up). Range: -" + HUD_OFFSET_LIMIT + " to " + HUD_OFFSET_LIMIT + ".",
+                "Default: 0"
+        ));
+        provider.addKeyValuePair(new Pair<>(KEY_COMBO_COUNTER_ENABLED, DEFAULT_COMBO_COUNTER_ENABLED), Arrays.asList(
+                "Show the combo counter (three pips above the hotbar). Client display only.",
+                "Default: " + DEFAULT_COMBO_COUNTER_ENABLED
+        ));
+        provider.addKeyValuePair(new Pair<>(KEY_COMBO_COUNTER_OFFSET_X, 0), Arrays.asList(
+                "Moves the combo counter sideways, in GUI pixels. Range: -" + HUD_OFFSET_LIMIT + " to " + HUD_OFFSET_LIMIT + ".",
+                "Default: 0"
+        ));
+        provider.addKeyValuePair(new Pair<>(KEY_COMBO_COUNTER_OFFSET_Y, 0), Arrays.asList(
+                "Moves the combo counter up or down, in GUI pixels. Range: -" + HUD_OFFSET_LIMIT + " to " + HUD_OFFSET_LIMIT + ".",
+                "Default: 0"
+        ));
+        provider.addKeyValuePair(new Pair<>(KEY_DAMAGE_POPUP_ALL_HITS, DEFAULT_DAMAGE_POPUP_ALL_HITS), Arrays.asList(
+                "With damage numbers on: false shows only finishers, backstabs and kills; true shows every hit,",
+                "bleed pulse and splash hit. Client display only.",
+                "Default: " + DEFAULT_DAMAGE_POPUP_ALL_HITS
+        ));
+        provider.addKeyValuePair(new Pair<>(KEY_CAMERA_SHAKE, DEFAULT_CAMERA_SHAKE), Arrays.asList(
+                "Camera kick on finishers and parries. 0 = off, 1 = low, 2 = normal. Client display only.",
+                "Default: " + DEFAULT_CAMERA_SHAKE
+        ));
+        provider.addKeyValuePair(new Pair<>(KEY_HIT_STOP_TICKS, DEFAULT_HIT_STOP_TICKS), Arrays.asList(
+                "Ticks a finisher's target hangs in place before the knockback lands. 0 turns hit-stop off. Range: 0 to 5.",
+                "Default: " + DEFAULT_HIT_STOP_TICKS
+        ));
+        provider.addKeyValuePair(new Pair<>(KEY_BLOOD_PARTICLES_ENABLED, DEFAULT_BLOOD_PARTICLES_ENABLED), Arrays.asList(
+                "Red drip particles while a target bleeds. Off keeps the bleed damage but shows no blood.",
+                "Default: " + DEFAULT_BLOOD_PARTICLES_ENABLED
+        ));
+        provider.addKeyValuePair(new Pair<>(KEY_BLEED_CURED_BY_HONEY_AND_MILK, DEFAULT_BLEED_CURED_BY_HONEY_AND_MILK), Arrays.asList(
+                "Drinking a honey bottle or a bucket of milk stops a bleed.",
+                "Default: " + DEFAULT_BLEED_CURED_BY_HONEY_AND_MILK
+        ));
+        provider.addKeyValuePair(new Pair<>(KEY_PVP_BLEED_ENABLED, DEFAULT_PVP_BLEED_ENABLED), Arrays.asList(
+                "Whether a sword finisher makes other players bleed too (not only mobs).",
+                "Default: " + DEFAULT_PVP_BLEED_ENABLED
+        ));
+        provider.addKeyValuePair(new Pair<>(KEY_ARMOR_WEIGHT_ENABLED, DEFAULT_ARMOR_WEIGHT_ENABLED), Arrays.asList(
+                "Armour weight: the armour points you wear shorten dodge immunity and slow stamina regen.",
+                "No armour or leather gives a slightly longer dodge. Uses the armour attribute, so modded armour counts too.",
+                "Default: " + DEFAULT_ARMOR_WEIGHT_ENABLED
+        ));
+        provider.addKeyValuePair(new Pair<>(KEY_STAMINA_EFFECTS_ENABLED, DEFAULT_STAMINA_EFFECTS_ENABLED), Arrays.asList(
+                "Effects and food change stamina: Speed and Haste regen faster, Slowness and Mining Fatigue slower,",
+                "Hunger drains it, and below 6 food points (3 shanks) maximum stamina shrinks.",
+                "Default: " + DEFAULT_STAMINA_EFFECTS_ENABLED
+        ));
+        provider.addKeyValuePair(new Pair<>(KEY_SHIELD_BASH_ENABLED, DEFAULT_SHIELD_BASH_ENABLED), Arrays.asList(
+                "Sneak + attack with a shield in either hand shoves the mob in front of you back and interrupts its attack.",
+                "Default: " + DEFAULT_SHIELD_BASH_ENABLED
+        ));
+        provider.addKeyValuePair(new Pair<>(KEY_SHIELD_BASH_STAMINA_COST, DEFAULT_SHIELD_BASH_STAMINA_COST), Arrays.asList(
+                "Stamina a shield bash costs. Not enough stamina means no bash. Range: 0 to 100.",
+                "Default: " + DEFAULT_SHIELD_BASH_STAMINA_COST
+        ));
+        provider.addKeyValuePair(new Pair<>(KEY_SHIELD_BASH_STRENGTH, DEFAULT_SHIELD_BASH_STRENGTH), Arrays.asList(
+                "Shove strength of a shield bash (1.0 is about 2 blocks). Range: 0 to 3.",
+                "Default: " + DEFAULT_SHIELD_BASH_STRENGTH
+        ));
+        provider.addKeyValuePair(new Pair<>(KEY_MACE_SMASH_SHOCKWAVE_ENABLED, DEFAULT_MACE_SMASH_SHOCKWAVE_ENABLED), Arrays.asList(
+                "A mace finisher that lands as a falling smash attack sends out a dust ring that pops nearby mobs up.",
+                "Default: " + DEFAULT_MACE_SMASH_SHOCKWAVE_ENABLED
+        ));
+
         config = SimpleConfig.of("comboconfig").provider(provider).request();
         assignConfigs();
     }
@@ -404,7 +535,66 @@ public final class ComboConfig {
         dodgeStrength = config.getOrDefault(KEY_DODGE_STRENGTH, DEFAULT_DODGE_STRENGTH);
         dodgeInvulnerabilityTicks = config.getOrDefault(KEY_DODGE_INVULNERABILITY_TICKS, DEFAULT_DODGE_INVULNERABILITY_TICKS);
         dodgeCooldownTicks = config.getOrDefault(KEY_DODGE_COOLDOWN_TICKS, DEFAULT_DODGE_COOLDOWN_TICKS);
+        staminaHudEnabled = config.getOrDefault(KEY_STAMINA_HUD_ENABLED, DEFAULT_STAMINA_HUD_ENABLED);
+        staminaHudOffsetX = clamp(KEY_STAMINA_HUD_OFFSET_X, config.getOrDefault(KEY_STAMINA_HUD_OFFSET_X, 0), -HUD_OFFSET_LIMIT, HUD_OFFSET_LIMIT, 0);
+        staminaHudOffsetY = clamp(KEY_STAMINA_HUD_OFFSET_Y, config.getOrDefault(KEY_STAMINA_HUD_OFFSET_Y, 0), -HUD_OFFSET_LIMIT, HUD_OFFSET_LIMIT, 0);
+        comboCounterEnabled = config.getOrDefault(KEY_COMBO_COUNTER_ENABLED, DEFAULT_COMBO_COUNTER_ENABLED);
+        comboCounterOffsetX = clamp(KEY_COMBO_COUNTER_OFFSET_X, config.getOrDefault(KEY_COMBO_COUNTER_OFFSET_X, 0), -HUD_OFFSET_LIMIT, HUD_OFFSET_LIMIT, 0);
+        comboCounterOffsetY = clamp(KEY_COMBO_COUNTER_OFFSET_Y, config.getOrDefault(KEY_COMBO_COUNTER_OFFSET_Y, 0), -HUD_OFFSET_LIMIT, HUD_OFFSET_LIMIT, 0);
+        damagePopupAllHits = config.getOrDefault(KEY_DAMAGE_POPUP_ALL_HITS, DEFAULT_DAMAGE_POPUP_ALL_HITS);
+        cameraShake = clamp(KEY_CAMERA_SHAKE, config.getOrDefault(KEY_CAMERA_SHAKE, DEFAULT_CAMERA_SHAKE), 0, 2, DEFAULT_CAMERA_SHAKE);
+        hitStopTicks = clamp(KEY_HIT_STOP_TICKS, config.getOrDefault(KEY_HIT_STOP_TICKS, DEFAULT_HIT_STOP_TICKS), 0, 5, DEFAULT_HIT_STOP_TICKS);
+        bloodParticlesEnabled = config.getOrDefault(KEY_BLOOD_PARTICLES_ENABLED, DEFAULT_BLOOD_PARTICLES_ENABLED);
+        bleedCuredByHoneyAndMilk = config.getOrDefault(KEY_BLEED_CURED_BY_HONEY_AND_MILK, DEFAULT_BLEED_CURED_BY_HONEY_AND_MILK);
+        pvpBleedEnabled = config.getOrDefault(KEY_PVP_BLEED_ENABLED, DEFAULT_PVP_BLEED_ENABLED);
+        armorWeightEnabled = config.getOrDefault(KEY_ARMOR_WEIGHT_ENABLED, DEFAULT_ARMOR_WEIGHT_ENABLED);
+        staminaEffectsEnabled = config.getOrDefault(KEY_STAMINA_EFFECTS_ENABLED, DEFAULT_STAMINA_EFFECTS_ENABLED);
+        shieldBashEnabled = config.getOrDefault(KEY_SHIELD_BASH_ENABLED, DEFAULT_SHIELD_BASH_ENABLED);
+        shieldBashStaminaCost = clamp(KEY_SHIELD_BASH_STAMINA_COST, config.getOrDefault(KEY_SHIELD_BASH_STAMINA_COST, DEFAULT_SHIELD_BASH_STAMINA_COST), 0.0D, 100.0D, DEFAULT_SHIELD_BASH_STAMINA_COST);
+        shieldBashStrength = clamp(KEY_SHIELD_BASH_STRENGTH, config.getOrDefault(KEY_SHIELD_BASH_STRENGTH, DEFAULT_SHIELD_BASH_STRENGTH), 0.0D, 3.0D, DEFAULT_SHIELD_BASH_STRENGTH);
+        maceSmashShockwaveEnabled = config.getOrDefault(KEY_MACE_SMASH_SHOCKWAVE_ENABLED, DEFAULT_MACE_SMASH_SHOCKWAVE_ENABLED);
         LOGGER.info("Combo configuration loaded.");
+    }
+
+    private static int clamp(String key, int value, int min, int max, int fallback) {
+        if (value < min || value > max) {
+            LOGGER.warn("Combo config {}={} is outside {}..{}; using {}.", key, value, min, max, fallback);
+            return fallback;
+        }
+        return value;
+    }
+
+    private static double clamp(String key, double value, double min, double max, double fallback) {
+        if (!(value >= min && value <= max)) {
+            LOGGER.warn("Combo config {}={} is outside {}..{}; using {}.", key, value, min, max, fallback);
+            return fallback;
+        }
+        return value;
+    }
+
+    /** Presets for the settings screen. They only touch timing, stamina and stagger values, never display options. */
+    public enum Preset { LIGHT, DEFAULT, HARD }
+
+    public static void applyPreset(Preset preset) {
+        boolean light = preset == Preset.LIGHT;
+        boolean hard = preset == Preset.HARD;
+        timeoutSlackTicks = light ? 10 : hard ? 3 : DEFAULT_TIMEOUT_SLACK_TICKS;
+        parryWindowTicks = light ? 7 : hard ? 2 : DEFAULT_PARRY_WINDOW_TICKS;
+        parryFinisherWindowTicks = light ? 60 : hard ? 25 : DEFAULT_PARRY_FINISHER_WINDOW_TICKS;
+        dodgeInvulnerabilityTicks = light ? 8 : hard ? 4 : DEFAULT_DODGE_INVULNERABILITY_TICKS;
+        dodgeCooldownTicks = light ? 10 : hard ? 20 : DEFAULT_DODGE_COOLDOWN_TICKS;
+        staminaDodgeCost = light ? 18.0D : hard ? 45.0D : DEFAULT_STAMINA_DODGE_COST;
+        staminaRegenPerTick = light ? 0.8D : hard ? 0.35D : DEFAULT_STAMINA_REGEN_PER_TICK;
+        staminaRegenDelayTicks = light ? 10 : hard ? 30 : DEFAULT_STAMINA_REGEN_DELAY_TICKS;
+        staminaSprintDrainPerTick = light ? 0.1D : hard ? 0.3D : DEFAULT_STAMINA_SPRINT_DRAIN_PER_TICK;
+        staminaBlockDrainPerTick = light ? 0.1D : hard ? 0.3D : DEFAULT_STAMINA_BLOCK_DRAIN_PER_TICK;
+        staminaParrySpike = light ? 8.0D : hard ? 22.0D : DEFAULT_STAMINA_PARRY_SPIKE;
+        staminaFinisherSpike = light ? 6.0D : hard ? 18.0D : DEFAULT_STAMINA_FINISHER_SPIKE;
+        shieldBashStaminaCost = light ? 12.0D : hard ? 30.0D : DEFAULT_SHIELD_BASH_STAMINA_COST;
+        staggerDurationTicks = light ? 50 : hard ? 20 : DEFAULT_STAGGER_DURATION_TICKS;
+        staggerSlownessAmplifier = hard ? 1 : DEFAULT_STAGGER_SLOWNESS_AMPLIFIER;
+        staggerWeaknessAmplifier = hard ? 0 : DEFAULT_STAGGER_WEAKNESS_AMPLIFIER;
+        LOGGER.info("Combo preset {} applied.", preset);
     }
 
     public static void saveConfigs() {
@@ -449,6 +639,25 @@ public final class ComboConfig {
         config.set(KEY_DODGE_STRENGTH, dodgeStrength);
         config.set(KEY_DODGE_INVULNERABILITY_TICKS, dodgeInvulnerabilityTicks);
         config.set(KEY_DODGE_COOLDOWN_TICKS, dodgeCooldownTicks);
+
+        config.set(KEY_STAMINA_HUD_ENABLED, staminaHudEnabled);
+        config.set(KEY_STAMINA_HUD_OFFSET_X, staminaHudOffsetX);
+        config.set(KEY_STAMINA_HUD_OFFSET_Y, staminaHudOffsetY);
+        config.set(KEY_COMBO_COUNTER_ENABLED, comboCounterEnabled);
+        config.set(KEY_COMBO_COUNTER_OFFSET_X, comboCounterOffsetX);
+        config.set(KEY_COMBO_COUNTER_OFFSET_Y, comboCounterOffsetY);
+        config.set(KEY_DAMAGE_POPUP_ALL_HITS, damagePopupAllHits);
+        config.set(KEY_CAMERA_SHAKE, cameraShake);
+        config.set(KEY_HIT_STOP_TICKS, hitStopTicks);
+        config.set(KEY_BLOOD_PARTICLES_ENABLED, bloodParticlesEnabled);
+        config.set(KEY_BLEED_CURED_BY_HONEY_AND_MILK, bleedCuredByHoneyAndMilk);
+        config.set(KEY_PVP_BLEED_ENABLED, pvpBleedEnabled);
+        config.set(KEY_ARMOR_WEIGHT_ENABLED, armorWeightEnabled);
+        config.set(KEY_STAMINA_EFFECTS_ENABLED, staminaEffectsEnabled);
+        config.set(KEY_SHIELD_BASH_ENABLED, shieldBashEnabled);
+        config.set(KEY_SHIELD_BASH_STAMINA_COST, shieldBashStaminaCost);
+        config.set(KEY_SHIELD_BASH_STRENGTH, shieldBashStrength);
+        config.set(KEY_MACE_SMASH_SHOCKWAVE_ENABLED, maceSmashShockwaveEnabled);
 
         List<String> necessaryConfigs = provider.keys();
         config.save(necessaryConfigs.toArray(new String[0]));

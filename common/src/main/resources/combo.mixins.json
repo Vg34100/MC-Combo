@@ -10,7 +10,8 @@
     "StealthVisibilityMixin",
     "PlayerDodgeMixin",
     "WardenDodgeMixin",
-    "DodgeTargetingMixin"
+    "DodgeTargetingMixin",
+    "BleedCureMixin"
   ],
   "injectors": {
     "defaultRequire": 1

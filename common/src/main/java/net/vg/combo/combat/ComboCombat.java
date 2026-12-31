@@ -137,7 +137,7 @@ public final class ComboCombat {
         state.parryFinisherExpiresTick = gameTime + ComboConfig.parryFinisherWindowTicks;
     }
 
-    public static void applyFinisherFeedback(ServerPlayer player, Entity target, ServerLevel level) {
+    public static void applyFinisherFeedback(ServerPlayer player, Entity target, ServerLevel level, boolean smash) {
         ComboStamina.drainSpike(player, (float) ComboConfig.staminaFinisherSpike);
 
         WeaponCategory category = WeaponCategory.resolve(player.getMainHandItem());
@@ -183,9 +183,10 @@ public final class ComboCombat {
         if (target instanceof LivingEntity livingTarget) {
             applyStagger(livingTarget, level);
 
-            if (category == WeaponCategory.SWORD && ComboConfig.swordBleedDurationTicks > 0 && livingTarget.isAlive()) {
+            boolean bleedAllowed = !(livingTarget instanceof Player) || ComboConfig.pvpBleedEnabled;
+            if (category == WeaponCategory.SWORD && ComboConfig.swordBleedDurationTicks > 0 && livingTarget.isAlive() && bleedAllowed) {
                 if (ComboConfig.realBleedEnabled) {
-                    ComboBleed.apply(livingTarget, level, ComboConfig.swordBleedDurationTicks, ComboConfig.swordBleedAmplifier);
+                    ComboBleed.apply(livingTarget, level, ComboConfig.swordBleedDurationTicks, ComboConfig.swordBleedAmplifier, player);
                 } else {
                     livingTarget.addEffect(new MobEffectInstance(
                             MobEffects.WITHER, ComboConfig.swordBleedDurationTicks, ComboConfig.swordBleedAmplifier));
@@ -199,6 +200,9 @@ public final class ComboCombat {
 
         if (category == WeaponCategory.MACE) {
             applyMaceSplash(player, target, level);
+            if (smash && ComboConfig.maceSmashShockwaveEnabled) {
+                ComboFinishers.maceShockwave(player, target, level);
+            }
         }
     }
 
@@ -219,12 +223,27 @@ public final class ComboCombat {
         ComboNetworking.sendToPlayer(player, new ComboBackstabPayload());
     }
 
+    private static final java.util.WeakHashMap<LivingEntity, Long> STAGGERED_UNTIL = new java.util.WeakHashMap<>();
+
+    /** Game ticks of stagger left on this entity (for the Jade line), 0 when none. */
+    public static int staggerTicksLeft(LivingEntity target) {
+        Long until = STAGGERED_UNTIL.get(target);
+        if (until == null) return 0;
+        long left = until - target.level().getGameTime();
+        if (left <= 0) {
+            STAGGERED_UNTIL.remove(target);
+            return 0;
+        }
+        return (int) left;
+    }
+
     /** Reused by both the finisher payoff and a successful parry. */
     public static void applyStagger(LivingEntity target, ServerLevel level) {
         int duration = ComboConfig.staggerDurationTicks;
         if (duration <= 0) {
             return;
         }
+        STAGGERED_UNTIL.put(target, level.getGameTime() + duration);
 
         target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, duration, ComboConfig.staggerSlownessAmplifier));
         target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, duration, ComboConfig.staggerWeaknessAmplifier));
@@ -252,7 +271,8 @@ public final class ComboCombat {
 
             float dealt = healthBefore - nearby.getHealth();
             if (dealt > 0.0F) {
-                ComboNetworking.sendToPlayer(player, new ComboDamagePopupPayload(nearby.getId(), dealt, false));
+                ComboNetworking.sendToPlayer(player, new ComboDamagePopupPayload(nearby.getId(), dealt,
+                        ComboDamagePopupPayload.SPLASH, nearby.isDeadOrDying()));
             }
         }
     }

@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.Blocks;
+import net.vg.combo.config.ComboConfig;
 //? if <26.1 {
 /*import org.joml.Vector3f;
 *///? }
@@ -23,11 +24,13 @@ public final class ComboBleed {
         final LivingEntity target;
         int ticksLeft;
         final float damage;
+        final net.minecraft.server.level.ServerPlayer attacker;
 
-        Bleed(LivingEntity target, int ticks, float damage) {
+        Bleed(LivingEntity target, int ticks, float damage, net.minecraft.server.level.ServerPlayer attacker) {
             this.target = target;
             this.ticksLeft = ticks;
             this.damage = damage;
+            this.attacker = attacker;
         }
     }
 
@@ -45,24 +48,40 @@ public final class ComboBleed {
         TickEvent.SERVER_POST.register(server -> tick());
     }
 
-    public static void apply(LivingEntity target, ServerLevel level, int durationTicks, int amplifier) {
+    public static void apply(LivingEntity target, ServerLevel level, int durationTicks, int amplifier,
+                             net.minecraft.server.level.ServerPlayer attacker) {
         BLEEDS.removeIf(b -> b.target == target);
-        BLEEDS.add(new Bleed(target, durationTicks, 1.0F + amplifier));
+        BLEEDS.add(new Bleed(target, durationTicks, 1.0F + amplifier, attacker));
         // The cut itself: a spray of blood and a sharp prick.
-        ComboFeel.play(level, target, SoundEvents.PLAYER_HURT_SWEET_BERRY_BUSH, 0.9F, 0.7F);
+        ComboSounds.play(level, target, ComboSounds.BLEED_CUT, 1.0F, 1.0F);
         spray(level, target, 18, 0.15D);
     }
 
     public static boolean isBleeding(LivingEntity target) {
+        return remainingTicks(target) > 0;
+    }
+
+    /** Ticks of bleeding left on this target, 0 if it is not bleeding. */
+    public static int remainingTicks(LivingEntity target) {
         for (Bleed b : BLEEDS) {
-            if (b.target == target) return true;
+            if (b.target == target) return b.ticksLeft;
         }
-        return false;
+        return 0;
+    }
+
+    /** Honey or milk: the bleed stops, the way honey cures poison. */
+    public static void cure(LivingEntity target) {
+        if (!ComboConfig.bleedCuredByHoneyAndMilk || !BLEEDS.removeIf(b -> b.target == target)) return;
+        if (target.level() instanceof ServerLevel level) {
+            ComboSounds.play(level, target, ComboSounds.BLEED_STOP, 1.0F, 1.0F);
+        }
     }
 
     private static void spray(ServerLevel level, LivingEntity target, int count, double speed) {
+        if (!ComboConfig.bloodParticlesEnabled) return;
         double y = target.getY() + target.getBbHeight() * 0.6D;
         level.sendParticles(BLOOD, target.getX(), y, target.getZ(), count, 0.25D, 0.3D, 0.25D, speed);
+        if (target instanceof net.minecraft.world.entity.player.Player) return; // chunks would fill a bleeding player's own view
         level.sendParticles(ComboFeel.block(Blocks.REDSTONE_BLOCK.defaultBlockState()), target.getX(), y, target.getZ(),
                 count / 2, 0.2D, 0.25D, 0.2D, 0.1D);
     }
@@ -78,7 +97,7 @@ public final class ComboBleed {
             b.ticksLeft--;
             ServerLevel level = (ServerLevel) b.target.level();
             // Between pulses: a slow drip.
-            if (b.ticksLeft % 4 == 0) {
+            if (b.ticksLeft % 4 == 0 && ComboConfig.bloodParticlesEnabled) {
                 level.sendParticles(BLOOD, b.target.getX(), b.target.getY() + b.target.getBbHeight() * 0.5D, b.target.getZ(),
                         1, 0.2D, 0.25D, 0.2D, 0.0D);
             }
@@ -97,18 +116,23 @@ public final class ComboBleed {
             int immunity = t.invulnerableTime;
             t.invulnerableTime = 0;
             //? }
+            float healthBefore = t.getHealth();
             //? if >=26.1 {
             t.hurtServer(level, level.damageSources().generic(), b.damage);
             //? } else {
             /*t.hurt(level.damageSources().generic(), b.damage);
             *///? }
+            float dealt = healthBefore - t.getHealth();
+            if (dealt > 0.0F && b.attacker != null && !b.attacker.isRemoved()) {
+                net.vg.combo.network.ComboNetworking.sendToPlayer(b.attacker, new net.vg.combo.network.ComboDamagePopupPayload(
+                        t.getId(), dealt, net.vg.combo.network.ComboDamagePopupPayload.BLEED, t.isDeadOrDying()));
+            }
             //? if >=26.3 {
             /*t.damageCooldownTime = immunity;
             *///? } else {
             t.invulnerableTime = immunity;
             //? }
-            ComboFeel.play(level, t, SoundEvents.SLIME_SQUISH_SMALL, 0.6F, 0.6F);
-            ComboFeel.play(level, t, SoundEvents.HONEY_BLOCK_SLIDE, 0.4F, 1.4F);
+            ComboSounds.play(level, t, ComboSounds.BLEED, 1.0F, 1.0F);
             spray(level, t, 10, 0.05D);
         }
     }

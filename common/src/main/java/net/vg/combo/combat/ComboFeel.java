@@ -26,7 +26,6 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class ComboFeel {
     /** Ticks a finisher's target hangs before it flies. */
-    public static final int HIT_STOP_TICKS = 3;
 
     private record Hold(Entity target, int ticksLeft, Runnable then) {}
 
@@ -72,73 +71,54 @@ public final class ComboFeel {
 
     /** Each combo hit before the finisher swooshes a little higher, with a weapon-specific hit sound. */
     public static void comboStep(ServerLevel level, ServerPlayer player, Entity target, int stage, WeaponCategory category) {
-        play(level, player, SoundEvents.PLAYER_ATTACK_SWEEP, 0.55F, 0.85F + 0.2F * stage);
+        ComboSounds.play(level, player, ComboSounds.COMBO_SWING, 1.0F, 0.85F + 0.2F * stage);
         weaponHit(level, target, category, 0.8F + 0.15F * stage);
         if (category.heavy()) {
             // A heavy weapon cuts the air with a deeper whoosh.
-            play(level, player, SoundEvents.ENDER_DRAGON_FLAP, 0.35F, 1.7F);
+            ComboSounds.play(level, player, ComboSounds.HEAVY_SWING, 1.0F, 1.0F);
         }
         level.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + target.getBbHeight() * 0.6D, target.getZ(),
                 3 + stage * 2, 0.2D, 0.2D, 0.2D, 0.1D);
         if (stage == ComboCombat.COMBO_LENGTH - 1) {
             // Next hit is the finisher: a soft chime only the attacker hears, and a glint on the target.
-            playTo(player, SoundEvents.NOTE_BLOCK_CHIME, 0.5F, 1.9F);
+            ComboSounds.playTo(player, ComboSounds.FINISHER_READY, 1.0F, 1.0F);
             burst(level, ParticleTypes.ENCHANTED_HIT, target, 0.8D, 6, 0.25D, 0.05D);
         }
     }
 
     /** Material of the hit: steel, wood, stone, dirt, crops or knuckles. */
     static void weaponHit(ServerLevel level, Entity target, WeaponCategory category, float pitch) {
-        switch (category) {
-            case SWORD -> play(level, target, SoundEvents.PLAYER_ATTACK_STRONG, 0.6F, 1.25F * pitch);
-            case AXE -> {
-                play(level, target, SoundEvents.WOOD_HIT, 0.9F, 0.7F * pitch);
-                play(level, target, SoundEvents.PLAYER_ATTACK_STRONG, 0.5F, 0.8F * pitch);
-            }
-            case MACE -> play(level, target, SoundEvents.ANVIL_LAND, 0.2F, 0.7F * pitch);
-            case TRIDENT -> play(level, target, SoundEvents.TRIDENT_HIT, 0.7F, 1.1F * pitch);
-            case SPEAR -> {
-                //? if >=26.1 {
-                play(level, target, SoundEvents.SPEAR_HIT, 0.7F, 1.0F * pitch);
-                //? } else {
-                /*play(level, target, SoundEvents.TRIDENT_HIT, 0.7F, 1.3F * pitch);
-                *///? }
-            }
-            case PICKAXE -> play(level, target, SoundEvents.STONE_HIT, 1.0F, 0.9F * pitch);
-            case SHOVEL -> play(level, target, SoundEvents.GRAVEL_HIT, 1.0F, 0.9F * pitch);
-            case HOE -> play(level, target, SoundEvents.CROP_BREAK, 1.0F, 1.1F * pitch);
-            case FIST -> play(level, target, SoundEvents.PLAYER_ATTACK_WEAK, 0.9F, 0.7F * pitch);
-            default -> play(level, target, SoundEvents.PLAYER_ATTACK_STRONG, 0.5F, pitch);
-        }
+        ComboSounds.ComboSound sound = switch (category) {
+            case SWORD -> ComboSounds.HIT_SWORD;
+            case AXE -> ComboSounds.HIT_AXE;
+            case MACE -> ComboSounds.HIT_MACE;
+            case TRIDENT -> ComboSounds.HIT_TRIDENT;
+            case SPEAR -> ComboSounds.HIT_SPEAR;
+            case PICKAXE -> ComboSounds.HIT_PICKAXE;
+            case SHOVEL -> ComboSounds.HIT_SHOVEL;
+            case HOE -> ComboSounds.HIT_HOE;
+            case FIST -> ComboSounds.HIT_FIST;
+            default -> ComboSounds.HIT_OTHER;
+        };
+        ComboSounds.play(level, target, sound, 1.0F, pitch);
     }
 
     /** The finisher's weight: a low thud under the hit, a sweep slash and the weapon's own finisher sound. */
     public static void finisherImpact(ServerLevel level, Entity target, WeaponCategory category) {
-        play(level, target, SoundEvents.PLAYER_ATTACK_KNOCKBACK, 1.0F, 0.6F);
-        play(level, target, SoundEvents.ANVIL_LAND, 0.25F, 0.5F);
+        ComboSounds.play(level, target, ComboSounds.FINISHER, 1.0F, 1.0F);
         level.sendParticles(ParticleTypes.SWEEP_ATTACK, target.getX(), target.getY() + target.getBbHeight() * 0.55D, target.getZ(),
                 1, 0.0D, 0.0D, 0.0D, 0.0D);
-        switch (category) {
-            case SWORD -> play(level, target, SoundEvents.PLAYER_ATTACK_CRIT, 1.0F, 1.0F);
-            case AXE -> {
-                play(level, target, SoundEvents.PLAYER_ATTACK_KNOCKBACK, 1.0F, 0.8F);
-                play(level, target, SoundEvents.AXE_STRIP, 1.0F, 0.6F);
-            }
-            case MACE -> {
-                //? if >=1.21 {
-                play(level, target, SoundEvents.MACE_SMASH_GROUND_HEAVY, 1.0F, 1.0F);
-                //? } else {
-                /*play(level, target, SoundEvents.GENERIC_EXPLODE, 0.4F, 1.6F);
-                *///? }
-            }
-            default -> play(level, target, SoundEvents.PLAYER_ATTACK_CRIT, 1.0F, 0.9F);
-        }
+        ComboSounds.play(level, target, switch (category) {
+            case SWORD -> ComboSounds.FINISHER_SWORD;
+            case AXE -> ComboSounds.FINISHER_AXE;
+            case MACE -> ComboSounds.FINISHER_MACE;
+            default -> ComboSounds.FINISHER_OTHER;
+        }, 1.0F, 1.0F);
     }
 
     /** A finisher that kills: a low gong and a ring of sparks where the target stood. */
     public static void finisherKill(ServerLevel level, Entity target) {
-        play(level, target, SoundEvents.BELL_BLOCK, 0.7F, 0.5F);
-        play(level, target, SoundEvents.PLAYER_ATTACK_CRIT, 1.0F, 0.6F);
+        ComboSounds.play(level, target, ComboSounds.FINISHER_KILL, 1.0F, 1.0F);
         double y = target.getY() + target.getBbHeight() * 0.5D;
         for (int i = 0; i < 16; i++) {
             double a = Math.PI * 2.0D * i / 16.0D;
@@ -150,7 +130,7 @@ public final class ComboFeel {
 
     /** A dazed thud: the staggered target's feet hit the ground hard, kicking up its floor block. */
     public static void staggerThud(ServerLevel level, Entity target) {
-        play(level, target, SoundEvents.GENERIC_BIG_FALL, 0.8F, 0.6F);
+        ComboSounds.play(level, target, ComboSounds.STAGGER, 1.0F, 1.0F);
         BlockState ground = level.getBlockState(BlockPos.containing(target.getX(), target.getY() - 0.2D, target.getZ()));
         if (ground.isAir()) {
             ground = Blocks.DIRT.defaultBlockState();
@@ -160,19 +140,23 @@ public final class ComboFeel {
 
     /** Backstab: a thin, nasty sting and a puff of enchant sparks on the target's back. */
     public static void backstabSting(ServerLevel level, ServerPlayer player, Entity target) {
-        play(level, target, SoundEvents.BEE_STING, 1.0F, 0.6F);
-        play(level, target, SoundEvents.AMETHYST_BLOCK_CHIME, 1.0F, 1.8F);
+        ComboSounds.play(level, target, ComboSounds.BACKSTAB, 1.0F, 1.0F);
         Vec3 back = player.position().subtract(target.position()).normalize().scale(target.getBbWidth() * 0.5D);
         level.sendParticles(ParticleTypes.ENCHANTED_HIT, target.getX() + back.x, target.getY() + target.getBbHeight() * 0.6D,
                 target.getZ() + back.z, 14, 0.12D, 0.2D, 0.12D, 0.25D);
     }
 
-    /** Freezes the target for {@link #HIT_STOP_TICKS}, then runs the knockback. */
+    /** Freezes the target for the configured hit-stop ticks, then runs the knockback. */
     public static void hitStop(Entity target, Runnable knockback) {
+        if (net.vg.combo.config.ComboConfig.hitStopTicks <= 0) {
+            knockback.run();
+            markMoved(target);
+            return;
+        }
         target.setDeltaMovement(Vec3.ZERO);
         markMoved(target);
         synchronized (HOLDS) {
-            HOLDS.add(new Hold(target, HIT_STOP_TICKS, () -> {
+            HOLDS.add(new Hold(target, net.vg.combo.config.ComboConfig.hitStopTicks, () -> {
                 knockback.run();
                 markMoved(target); // sends the new motion to clients
             }));
@@ -214,8 +198,7 @@ public final class ComboFeel {
 
     /** A bright metal "ting" and sparks between the shield and the attacker. */
     public static void parry(ServerLevel level, ServerPlayer defender, Entity attacker) {
-        play(level, defender, SoundEvents.ANVIL_LAND, 0.45F, 2.0F);
-        play(level, defender, SoundEvents.ANVIL_PLACE, 0.3F, 1.8F);
+        ComboSounds.play(level, defender, ComboSounds.PARRY, 1.0F, 1.0F);
         Vec3 mid = defender.position().add(attacker.position()).scale(0.5D).add(0.0D, defender.getBbHeight() * 0.6D, 0.0D);
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, mid.x, mid.y, mid.z, 18, 0.15D, 0.2D, 0.15D, 0.35D);
         level.sendParticles(ParticleTypes.CRIT, mid.x, mid.y, mid.z, 8, 0.1D, 0.1D, 0.1D, 0.3D);
@@ -223,20 +206,14 @@ public final class ComboFeel {
 
     /** Projectile parry: the same ting plus a deflect whoosh, sparks right in front of the shield. */
     public static void projectileParry(ServerLevel level, ServerPlayer defender, Vec3 at) {
-        play(level, defender, SoundEvents.ANVIL_LAND, 0.45F, 2.0F);
-        play(level, defender, SoundEvents.SHIELD_BLOCK, 1.0F, 1.6F);
-        //? if >=1.21 {
-        play(level, defender, SoundEvents.BREEZE_DEFLECT, 1.0F, 1.2F);
-        //? } else {
-        /*play(level, defender, SoundEvents.PLAYER_ATTACK_SWEEP, 1.0F, 1.6F);
-        *///? }
+        ComboSounds.play(level, defender, ComboSounds.PROJECTILE_PARRY, 1.0F, 1.0F);
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 22, 0.12D, 0.12D, 0.12D, 0.45D);
         level.sendParticles(ParticleTypes.CRIT, at.x, at.y, at.z, 10, 0.1D, 0.1D, 0.1D, 0.4D);
     }
 
     /** Raising the shield opens the parry window: a quiet metal "shk" and a glint on the shield. */
     public static void shieldRaised(ServerLevel level, ServerPlayer player) {
-        play(level, player, SoundEvents.ARMOR_EQUIP_IRON, 0.5F, 1.8F);
+        ComboSounds.play(level, player, ComboSounds.SHIELD_READY, 1.0F, 1.0F);
         Vec3 look = player.getLookAngle();
         Vec3 side = new Vec3(look.z, 0.0D, -look.x).normalize().scale(0.35D); // off-hand side
         Vec3 at = player.getEyePosition().add(look.scale(0.8D)).add(side).add(0.0D, -0.35D, 0.0D);
@@ -246,30 +223,29 @@ public final class ComboFeel {
 
     /** A soft whoosh and a puff of dust where the dodge started. */
     public static void dodge(ServerLevel level, ServerPlayer player) {
-        play(level, player, SoundEvents.PHANTOM_FLAP, 0.6F, 1.5F);
+        ComboSounds.play(level, player, ComboSounds.DODGE, 1.0F, 1.0F);
         level.sendParticles(ParticleTypes.POOF, player.getX(), player.getY() + 0.1D, player.getZ(), 8, 0.25D, 0.05D, 0.25D, 0.02D);
     }
 
     /** A dodge that actually slipped a hit: a high blink and a smear of portal dust. */
     public static void perfectDodge(ServerLevel level, ServerPlayer player) {
-        play(level, player, SoundEvents.ENDERMAN_TELEPORT, 0.5F, 1.9F);
-        play(level, player, SoundEvents.PLAYER_ATTACK_NODAMAGE, 0.8F, 1.4F);
+        ComboSounds.play(level, player, ComboSounds.PERFECT_DODGE, 1.0F, 1.0F);
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, player.getX(), player.getY() + 1.0D, player.getZ(), 30, 0.3D, 0.5D, 0.3D, 0.05D);
     }
 
     /** A tired huff the moment the stamina bar empties. */
     public static void outOfBreath(ServerLevel level, ServerPlayer player) {
-        play(level, player, SoundEvents.HORSE_BREATHE, 0.9F, 1.7F);
+        ComboSounds.play(level, player, ComboSounds.OUT_OF_BREATH, 1.0F, 1.0F);
         level.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getEyeY() - 0.1D, player.getZ(), 3, 0.15D, 0.05D, 0.15D, 0.01D);
     }
 
     /** Low stamina: a heartbeat only you hear, quicker and louder as the bar drains. */
     public static void heartbeat(ServerPlayer player, float fraction) {
-        playTo(player, SoundEvents.WARDEN_HEARTBEAT, 0.5F + (0.25F - fraction) * 2.0F, 1.25F);
+        ComboSounds.playTo(player, ComboSounds.HEARTBEAT, 0.5F + (0.25F - fraction) * 2.0F, 1.0F);
     }
 
     /** Catching your breath after running dry. */
     public static void breath(ServerPlayer player) {
-        playTo(player, SoundEvents.PLAYER_BREATH, 0.5F, 0.9F);
+        ComboSounds.playTo(player, ComboSounds.CATCH_BREATH, 1.0F, 1.0F);
     }
 }

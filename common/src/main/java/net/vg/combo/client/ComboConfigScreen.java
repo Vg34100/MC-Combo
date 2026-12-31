@@ -38,7 +38,9 @@ public final class ComboConfigScreen extends OptionsSubScreen {
     protected void addOptions() {
     //? } else {
     /*protected void init() {
-        this.list = new OptionsList(this.minecraft, this.width, this.height, 32, this.height - 32, 25);
+        this.list = new OptionsList(this.minecraft, this.width, this.height, 56, this.height - 32, 25);
+        this.addRenderableWidget(presetButton(this.width / 2 - 155, 30));
+        this.addRenderableWidget(applyButton(this.width / 2 + 5, 30));
     *///? }
         OptionInstance<Double> minAttackStrength = doubleOption(
                 "combo.min_attack_strength", 0.0D, 1.0D, 100,
@@ -225,6 +227,60 @@ public final class ComboConfigScreen extends OptionsSubScreen {
                 "combo.dodge_cooldown_ticks", 0, 60,
                 ComboConfig.dodgeCooldownTicks, value -> ComboConfig.dodgeCooldownTicks = value);
 
+        OptionInstance<Boolean> staminaHudEnabled = booleanOption(
+                "combo.stamina_hud_enabled", ComboConfig.staminaHudEnabled, value -> ComboConfig.staminaHudEnabled = value);
+        OptionInstance<Integer> staminaHudOffsetX = intOption("combo.stamina_hud_offset_x",
+                -ComboConfig.HUD_OFFSET_LIMIT, ComboConfig.HUD_OFFSET_LIMIT, ComboConfig.staminaHudOffsetX, value -> ComboConfig.staminaHudOffsetX = value);
+        OptionInstance<Integer> staminaHudOffsetY = intOption("combo.stamina_hud_offset_y",
+                -ComboConfig.HUD_OFFSET_LIMIT, ComboConfig.HUD_OFFSET_LIMIT, ComboConfig.staminaHudOffsetY, value -> ComboConfig.staminaHudOffsetY = value);
+        OptionInstance<Boolean> comboCounterEnabled = booleanOption(
+                "combo.combo_counter_enabled", ComboConfig.comboCounterEnabled, value -> ComboConfig.comboCounterEnabled = value);
+        OptionInstance<Integer> comboCounterOffsetX = intOption("combo.combo_counter_offset_x",
+                -ComboConfig.HUD_OFFSET_LIMIT, ComboConfig.HUD_OFFSET_LIMIT, ComboConfig.comboCounterOffsetX, value -> ComboConfig.comboCounterOffsetX = value);
+        OptionInstance<Integer> comboCounterOffsetY = intOption("combo.combo_counter_offset_y",
+                -ComboConfig.HUD_OFFSET_LIMIT, ComboConfig.HUD_OFFSET_LIMIT, ComboConfig.comboCounterOffsetY, value -> ComboConfig.comboCounterOffsetY = value);
+        OptionInstance<Boolean> damagePopupAllHits = booleanOption(
+                "combo.damage_popup_all_hits", ComboConfig.damagePopupAllHits, value -> ComboConfig.damagePopupAllHits = value);
+        OptionInstance<Integer> cameraShake = labeledOption("combo.camera_shake", ComboConfig.cameraShake,
+                value -> ComboConfig.cameraShake = value, "options.off", "combo.camera_shake.low", "combo.camera_shake.normal");
+        OptionInstance<Integer> hitStopTicks = intOption("combo.hit_stop_ticks", 0, 5,
+                ComboConfig.hitStopTicks, value -> ComboConfig.hitStopTicks = value);
+        OptionInstance<Boolean> bloodParticlesEnabled = booleanOption(
+                "combo.blood_particles_enabled", ComboConfig.bloodParticlesEnabled, value -> ComboConfig.bloodParticlesEnabled = value);
+        OptionInstance<Boolean> bleedCured = booleanOption(
+                "combo.bleed_cured_by_honey_and_milk", ComboConfig.bleedCuredByHoneyAndMilk, value -> ComboConfig.bleedCuredByHoneyAndMilk = value);
+        OptionInstance<Boolean> pvpBleed = booleanOption(
+                "combo.pvp_bleed_enabled", ComboConfig.pvpBleedEnabled, value -> ComboConfig.pvpBleedEnabled = value);
+        OptionInstance<Boolean> armorWeight = booleanOption(
+                "combo.armor_weight_enabled", ComboConfig.armorWeightEnabled, value -> ComboConfig.armorWeightEnabled = value);
+        OptionInstance<Boolean> staminaEffects = booleanOption(
+                "combo.stamina_effects_enabled", ComboConfig.staminaEffectsEnabled, value -> ComboConfig.staminaEffectsEnabled = value);
+        OptionInstance<Boolean> shieldBashEnabled = booleanOption(
+                "combo.shield_bash_enabled", ComboConfig.shieldBashEnabled, value -> ComboConfig.shieldBashEnabled = value);
+        OptionInstance<Double> shieldBashCost = doubleOption(
+                "combo.shield_bash_stamina_cost", 0.0D, 100.0D, 100,
+                ComboConfig.shieldBashStaminaCost, value -> ComboConfig.shieldBashStaminaCost = value,
+                value -> String.format("%.0f", value));
+        OptionInstance<Double> shieldBashStrength = doubleOption(
+                "combo.shield_bash_strength", 0.0D, 3.0D, 60,
+                ComboConfig.shieldBashStrength, value -> ComboConfig.shieldBashStrength = value,
+                value -> String.format("%.2f", value));
+        OptionInstance<Boolean> maceShockwave = booleanOption(
+                "combo.mace_smash_shockwave_enabled", ComboConfig.maceSmashShockwaveEnabled, value -> ComboConfig.maceSmashShockwaveEnabled = value);
+
+        //? if >=1.21 {
+        this.list.addSmall(presetButton(0, 0), applyButton(0, 0));
+        //? }
+
+        OptionInstance<?>[] display = new OptionInstance[]{
+                staminaHudEnabled, comboCounterEnabled,
+                staminaHudOffsetX, staminaHudOffsetY,
+                comboCounterOffsetX, comboCounterOffsetY,
+                damagePopupAllHits, cameraShake,
+                bloodParticlesEnabled, hitStopTicks
+        };
+        this.list.addSmall(display);
+
         OptionInstance<?>[] options = new OptionInstance[]{
                 minAttackStrength,
                 timeoutSlackTicks,
@@ -266,7 +322,15 @@ public final class ComboConfigScreen extends OptionsSubScreen {
                 staminaTakedownSpike,
                 dodgeStrength,
                 dodgeInvulnerabilityTicks,
-                dodgeCooldownTicks
+                dodgeCooldownTicks,
+                bleedCured,
+                pvpBleed,
+                armorWeight,
+                staminaEffects,
+                shieldBashEnabled,
+                shieldBashCost,
+                shieldBashStrength,
+                maceShockwave
         };
         this.list.addSmall(options);
         //? if <1.21 {
@@ -291,6 +355,48 @@ public final class ComboConfigScreen extends OptionsSubScreen {
         *///? } else {
         this.minecraft.setScreen(this.lastScreen);
         //? }
+    }
+
+    private ComboConfig.Preset selectedPreset = ComboConfig.Preset.DEFAULT;
+
+    private Component presetLabel() {
+        return Component.translatable("combo.preset", Component.translatable("combo.preset." + selectedPreset.name().toLowerCase(java.util.Locale.ROOT)));
+    }
+
+    private net.minecraft.client.gui.components.Button presetButton(int x, int y) {
+        return net.minecraft.client.gui.components.Button.builder(presetLabel(), button -> {
+            ComboConfig.Preset[] all = ComboConfig.Preset.values();
+            selectedPreset = all[(selectedPreset.ordinal() + 1) % all.length];
+            button.setMessage(presetLabel());
+        }).bounds(x, y, 150, 20).tooltip(net.minecraft.client.gui.components.Tooltip.create(
+                Component.translatable("tooltip.combo.preset"))).build();
+    }
+
+    private net.minecraft.client.gui.components.Button applyButton(int x, int y) {
+        return net.minecraft.client.gui.components.Button.builder(Component.translatable("combo.preset.apply"), button -> {
+            ComboConfig.applyPreset(selectedPreset);
+            ComboConfig.saveConfigs();
+            ComboConfigScreen reopened = new ComboConfigScreen(this.lastScreen);
+            reopened.selectedPreset = selectedPreset;
+            //? if >=26.2 {
+            /*this.minecraft.gui.setScreen(reopened);
+            *///? } else {
+            this.minecraft.setScreen(reopened);
+            //? }
+        }).bounds(x, y, 150, 20).build();
+    }
+
+    /** A slider over a few named steps (Off / Low / Normal). */
+    private static OptionInstance<Integer> labeledOption(String key, int current, Consumer<Integer> setter, String... labels) {
+        return new OptionInstance<>(
+                key,
+                OptionInstance.cachedConstantTooltip(Component.translatable("tooltip." + key)),
+                (optionText, value) -> Component.translatable("options.generic_value", optionText,
+                        Component.translatable(labels[Math.max(0, Math.min(labels.length - 1, value))])),
+                new OptionInstance.IntRange(0, labels.length - 1),
+                Math.max(0, Math.min(labels.length - 1, current)),
+                setter::accept
+        );
     }
 
     private static OptionInstance<Double> doubleOption(String key, double min, double max, int steps,

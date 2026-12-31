@@ -88,7 +88,20 @@ public abstract class PlayerAttackMixin {
             *///? }
         }
 
+        float bashStrength = this.combo$capturedAttackStrength;
+        if (target instanceof LivingEntity bashTarget && net.vg.combo.combat.ComboShieldBash.wants(serverPlayer, target, bashStrength)
+                && net.vg.combo.combat.ComboShieldBash.bash(serverPlayer, bashTarget, serverLevel)) {
+            // A bash shoves instead of hitting: no damage, no combo step.
+            return false;
+        }
+
         boolean takedown = combo$isTakedownEligible(serverPlayer, target);
+        //? if >=1.21 {
+        boolean smash = net.minecraft.world.item.MaceItem.canSmashAttack(serverPlayer)
+                && net.vg.combo.combat.WeaponCategory.resolve(serverPlayer.getMainHandItem()) == net.vg.combo.combat.WeaponCategory.MACE;
+        //? } else {
+        /*boolean smash = false;
+        *///? }
 
         float strength = this.combo$capturedAttackStrength;
         float weaponDelayTicks = serverPlayer.getCurrentItemAttackStrengthDelay();
@@ -116,8 +129,13 @@ public abstract class PlayerAttackMixin {
             float dealt = healthBefore - livingTarget.getHealth();
             if (dealt > 0.0F) {
                 serverPlayer.awardStat(ComboStats.DAMAGE_DEALT.get(), Math.round(dealt));
+                int kind = result.finisher() ? ComboDamagePopupPayload.FINISHER
+                        : pending.backstab() ? ComboDamagePopupPayload.BACKSTAB
+                        : net.vg.combo.combat.ComboFinishers.enchantLevel(serverPlayer.getMainHandItem(),
+                                net.minecraft.world.item.enchantment.Enchantments.FIRE_ASPECT) > 0 ? ComboDamagePopupPayload.FIRE
+                        : ComboDamagePopupPayload.NORMAL;
                 ComboNetworking.sendToPlayer(serverPlayer,
-                        new ComboDamagePopupPayload(target.getId(), dealt, result.finisher()));
+                        new ComboDamagePopupPayload(target.getId(), dealt, kind, livingTarget.isDeadOrDying()));
             }
 
             if (pending.backstab()) {
@@ -140,7 +158,7 @@ public abstract class PlayerAttackMixin {
             }
             if (result.finisher()) {
                 serverPlayer.awardStat(ComboStats.FINISHERS_LANDED.get(), 1);
-                ComboCombat.applyFinisherFeedback(serverPlayer, target, serverLevel);
+                ComboCombat.applyFinisherFeedback(serverPlayer, target, serverLevel, smash);
                 if (pending.fromParry()) {
                     net.vg.combo.combat.ComboAdvancements.award(serverPlayer, net.vg.combo.combat.ComboAdvancements.RIPOSTE);
                 }

@@ -1,0 +1,162 @@
+# Combo round four: shield bash, honey vs bleed, mace smash shockwave, damage numbers by type, Jade line,
+# armour weight, stamina from food, presets on the settings screen. Hooks set up and check; the player acts with real input.
+world flat
+wait 80
+run gamerule sendCommandFeedback false
+run gamerule send_command_feedback false
+run gamerule announceAdvancements false
+run gamerule show_advancement_messages false
+run advancement grant @s everything
+run gamerule doDaylightCycle false
+run gamerule advance_time false
+run gamerule doMobSpawning false
+run gamerule spawn_mobs false
+run gamerule doWeatherCycle false
+run gamerule advance_weather false
+run weather clear
+run time set 6000
+run gamemode survival
+run difficulty easy
+run clear @s
+run effect give @s minecraft:resistance 99999 4 true
+camera first
+hud on
+client net.vg.combo.playtest.ComboRound4Hooks#subtitles
+wait 40
+toasts clear
+chat clear
+echo == shield bash: shove and defuse a creeper
+run kill @e[type=!minecraft:player]
+run item replace entity @s weapon.mainhand with minecraft:iron_sword
+run item replace entity @s weapon.offhand with minecraft:shield
+server net.vg.combo.playtest.ComboFeelHooks#spawn creeper 0.5 -60 2.4 40
+run tp @s 0.5 -60 0.4 0.0 15.0
+wait 20
+film start r4_bash 30
+server net.vg.combo.playtest.ComboRound4Hooks#ignite
+wait 4
+key key.sneak down
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+run execute as @e[type=!minecraft:player,distance=..9] run data merge entity @s {NoAI:0b}
+wait 3
+screenshot r4_bash
+wait 12
+key key.sneak up
+expectstat combo:shield_bashes 1
+expect net.vg.combo.playtest.ComboFeelHooks#pushed creeper 1.0
+expect net.vg.combo.playtest.ComboRound4Hooks#calm x
+wait 10
+film stop
+echo == honey stops a bleed
+run kill @e[type=!minecraft:player]
+run item replace entity @s weapon.offhand with minecraft:air
+run item replace entity @s weapon.mainhand with minecraft:honey_bottle
+server net.vg.combo.playtest.ComboRound4Hooks#food 10
+server net.vg.combo.playtest.ComboRound4Hooks#bleedme 200
+wait 5
+expect net.vg.combo.playtest.ComboRound4Hooks#bleeding yes
+film start r4_honey 30
+key key.use down
+wait 90
+key key.use up
+wait 4
+screenshot r4_honey
+expect net.vg.combo.playtest.ComboRound4Hooks#bleeding no
+wait 10
+film stop
+echo == damage numbers by type and the Jade line
+run kill @e[type=!minecraft:player]
+run item replace entity @s weapon.mainhand with minecraft:iron_sword
+run enchant @s minecraft:sweeping_edge 3
+run enchant @s minecraft:sweeping 3
+client net.vg.combo.playtest.ComboRound4Hooks#cfg damagePopupAllHits true
+server net.vg.combo.playtest.ComboFeelHooks#spawn husk 0.5 -60 2.7 60
+server net.vg.combo.playtest.ComboFeelHooks#spawn husk -1.3 -60 2.9 60
+server net.vg.combo.playtest.ComboFeelHooks#spawn husk 2.3 -60 2.9 60
+run tp @s 0.5 -60 0.2 0.0 -2.0
+wait 20
+film start r4_numbers 30
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+run execute as @e[type=!minecraft:player,distance=..9] run data merge entity @s {NoAI:0b}
+wait 3
+screenshot r4_numbers
+wait 14
+screenshot r4_jade
+wait 20
+film stop
+client net.vg.combo.playtest.ComboRound4Hooks#cfg damagePopupAllHits false
+echo == armour weight and food
+run kill @e[type=!minecraft:player]
+run item replace entity @s weapon.mainhand with minecraft:air
+server net.vg.combo.playtest.ComboRound4Hooks#body
+expect net.vg.combo.playtest.ComboRound4Hooks#dodgeTicks 8
+run item replace entity @s armor.head with minecraft:netherite_helmet
+run item replace entity @s armor.chest with minecraft:netherite_chestplate
+run item replace entity @s armor.legs with minecraft:netherite_leggings
+run item replace entity @s armor.feet with minecraft:netherite_boots
+wait 5
+server net.vg.combo.playtest.ComboRound4Hooks#body
+expect net.vg.combo.playtest.ComboRound4Hooks#dodgeTicks 3
+server net.vg.combo.playtest.ComboRound4Hooks#food 0
+wait 5
+expect net.vg.combo.playtest.ComboRound4Hooks#maxStamina 50.0
+server net.vg.combo.playtest.ComboFeelHooks#tire 30
+wait 4
+screenshot r4_food
+server net.vg.combo.playtest.ComboRound4Hooks#food 20
+run clear @s
+echo == settings screen: presets
+client net.vg.combo.playtest.ComboRound4Hooks#openConfig
+wait 10
+screenshot r4_config
+click left @button Preset:*
+wait 4
+screenshot r4_config_hard
+click left @button Apply*
+wait 10
+expect net.vg.combo.playtest.ComboRound4Hooks#cfgis staminaDodgeCost 45.0
+expect net.vg.combo.playtest.ComboRound4Hooks#cfgis parryWindowTicks 2
+click left @button Preset:*
+wait 4
+click left @button Preset:*
+wait 4
+click left @button Apply*
+wait 10
+expect net.vg.combo.playtest.ComboRound4Hooks#cfgis staminaDodgeCost 30.0
+screen close
+wait 10
+echo == mace smash finisher: shockwave
+run kill @e[type=!minecraft:player]
+run item replace entity @s weapon.mainhand with minecraft:air
+ifitem minecraft:mace run item replace entity @s weapon.mainhand with minecraft:mace
+server net.vg.combo.playtest.ComboFeelHooks#spawn husk 0.5 -60 2.4 200
+server net.vg.combo.playtest.ComboFeelHooks#spawn zombie -1.8 -60 3.2 200
+server net.vg.combo.playtest.ComboFeelHooks#spawn zombie 2.8 -60 3.2 200
+run tp @s 0.5 -60 0.4 0.0 20.0
+wait 20
+client net.vg.combo.playtest.ComboRound4Hooks#cfg timeoutSlackTicks 30
+film start r4_mace 30
+ifitem minecraft:mace waitfor 120 net.vg.combo.playtest.ComboFeelHooks#charged x
+ifitem minecraft:mace tap key.attack
+ifitem minecraft:mace waitfor 120 net.vg.combo.playtest.ComboFeelHooks#charged x
+ifitem minecraft:mace tap key.attack
+ifitem minecraft:mace waitfor 120 net.vg.combo.playtest.ComboFeelHooks#charged x
+ifitem minecraft:mace run tp @s 0.5 -56.5 0.6 0.0 60.0
+ifitem minecraft:mace wait 9
+ifitem minecraft:mace tap key.attack
+ifitem minecraft:mace wait 2
+ifitem minecraft:mace screenshot r4_mace
+ifitem minecraft:mace expect net.vg.combo.playtest.ComboRound4Hooks#airborne zombie 1
+wait 30
+film stop
+quit

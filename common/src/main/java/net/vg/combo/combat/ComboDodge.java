@@ -79,11 +79,9 @@ public final class ComboDodge {
         player.connection.send(new ClientboundSetEntityMotionPacket(player));
 
         setInvulnerable(player, true);
-        INVULNERABLE_UNTIL_TICK.put(player.getUUID(), gameTime + ComboConfig.dodgeInvulnerabilityTicks);
+        INVULNERABLE_UNTIL_TICK.put(player.getUUID(), gameTime + ComboBody.dodgeTicks(player));
         SLIPPED.remove(player.getUUID());
 
-        level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0F, 1.5F);
         ComboFeel.dodge(level, player);
 
         return true;
