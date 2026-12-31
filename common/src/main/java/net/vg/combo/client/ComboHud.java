@@ -89,7 +89,9 @@ public final class ComboHud {
         }
 
         // Ten icons, two halves each, like hearts and hunger. Any stamina left shows at least half an icon.
-        int halves = current <= 0.0F ? 0 : Math.max(1, (int) Math.ceil(current / max * 20.0F));
+        // Scaled to the full max, so stamina lost to low food or armour shows as empty icons.
+        float full = Math.max(max, (float) ComboConfig.staminaMax);
+        int halves = current <= 0.0F ? 0 : Math.max(1, (int) Math.ceil(current / full * 20.0F));
         int filledIcons = (halves + 1) / 2;
         if (lastFilledIcons >= 0 && filledIcons < lastFilledIcons) {
             poppedIcon = lastFilledIcons - 1;
