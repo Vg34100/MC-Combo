@@ -1,0 +1,78 @@
+# Combo HUD look: stamina row, combo counter, sneak vignette and backstab flash, next to vanilla's
+# hunger / armour / air / mount-health rows. Hooks only set up stamina and mobs; the player acts with real keys.
+world flat
+wait 80
+run gamerule sendCommandFeedback false
+run gamerule send_command_feedback false
+run gamerule announceAdvancements false
+run gamerule show_advancement_messages false
+run gamerule doDaylightCycle false
+run gamerule advance_time false
+run gamerule doMobSpawning false
+run gamerule spawn_mobs false
+run gamerule doWeatherCycle false
+run gamerule advance_weather false
+run weather clear
+run time set 6000
+run gamemode survival
+run difficulty easy
+run clear @s
+run effect give @s minecraft:resistance 99999 4 true
+run item replace entity @s armor.chest with minecraft:iron_chestplate
+run item replace entity @s weapon.mainhand with minecraft:iron_sword
+camera first
+hud on
+gui 2
+wait 20
+toasts clear
+chat clear
+echo == combo counter + stamina
+run kill @e[type=!minecraft:player]
+server net.vg.combo.playtest.ComboFeelHooks#spawn husk 0.5 -60 2.7 200
+run tp @s 0.5 -60 0.4 0.0 20.0
+wait 20
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+waitfor 80 net.vg.combo.playtest.ComboFeelHooks#charged x
+wait 1
+tap key.attack
+server net.vg.combo.playtest.ComboFeelHooks#tire 55
+wait 6
+chat clear
+screenshot hud_combo
+echo == sneak vignette
+run kill @e[type=!minecraft:player]
+server net.vg.combo.playtest.ComboFeelHooks#spawn enderman 0.5 -60 2.0 200 yaw=0
+run tp @s 0.5 -60 0.4 0.0 10.0
+wait 20
+key key.sneak down
+wait 12
+screenshot hud_sneak
+tap key.attack
+wait 2
+screenshot hud_backstab
+wait 20
+key key.sneak up
+echo == under water: air bubbles and stamina together
+run kill @e[type=!minecraft:player]
+run fill 27 -60 -3 33 -57 3 minecraft:water
+run tp @s 30.5 -60 0.5 0.0 0.0
+wait 90
+server net.vg.combo.playtest.ComboFeelHooks#tire 70
+wait 6
+screenshot hud_water
+run tp @s 0.5 -60 0.4 0.0 10.0
+wait 10
+echo == riding: mount health replaces hunger
+run kill @e[type=!minecraft:player]
+server net.vg.combo.playtest.ComboFeelHooks#spawn horse 0.5 -60 3.5 40
+wait 5
+run ride @s mount @e[type=minecraft:horse,limit=1,sort=nearest]
+wait 10
+server net.vg.combo.playtest.ComboFeelHooks#tire 40
+wait 6
+screenshot hud_mount
+run ride @s dismount
+wait 5
+quit
