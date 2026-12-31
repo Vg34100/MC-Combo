@@ -1,0 +1,41 @@
+# Combo translations: config screen and subtitles in Spanish and Japanese.
+world flat
+wait 80
+run gamerule doMobSpawning false
+run gamerule spawn_mobs false
+run gamerule doDaylightCycle false
+run gamerule advance_time false
+run time set 6000
+run weather clear
+run gamemode survival
+run difficulty easy
+run effect give @s minecraft:resistance 99999 4 true
+camera first
+hud on
+client net.vg.combo.playtest.ComboRound4Hooks#subtitles
+toasts clear
+chat clear
+client net.vg.combo.playtest.LangHooks#set es_es
+waitfor 1200 net.vg.combo.playtest.LangHooks#ready es_es
+wait 20
+client net.vg.combo.playtest.ComboRound4Hooks#openConfig
+wait 20
+screenshot lang_es_config
+screen close
+wait 10
+server net.vg.combo.playtest.ComboRound4Hooks#bleedme 100
+wait 30
+screenshot lang_es_subtitles
+client net.vg.combo.playtest.LangHooks#set ja_jp
+waitfor 1200 net.vg.combo.playtest.LangHooks#ready ja_jp
+wait 20
+client net.vg.combo.playtest.ComboRound4Hooks#openConfig
+wait 20
+screenshot lang_ja_config
+screen close
+wait 10
+server net.vg.combo.playtest.ComboRound4Hooks#bleedme 100
+wait 30
+screenshot lang_ja_subtitles
+client net.vg.combo.playtest.LangHooks#set en_us
+waitfor 1200 net.vg.combo.playtest.LangHooks#ready en_us
